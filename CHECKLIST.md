@@ -56,7 +56,7 @@
 - [x] Decidir versões NFe suportadas — apenas v4.00
 - [x] Decidir scan de subpastas — recursivo
 - [x] Decidir localização do .exe no VBA — caminho hardcoded
-- [x] Decidir paralelismo — adiado para pós-MVP
+- [x] Decidir paralelismo — mantido no MVP após avaliação de impacto (`multiprocessing.Pool` com `cpu_count()-1`; threshold sequencial para pastas com <50 arquivos). Registro em `ROADMAP.md` seção 3.7 e histórico da seção 7.
 - [x] Plan Mode salvo em `docs/04_plan-mode.md`
 - [x] Aprovar execução
 
@@ -320,12 +320,12 @@ Depende do CTE (módulo 1); cross-reference (chave do CT-e original) via lookup 
 
 | Marcador            | Total |
 | ------------------- | ----- |
-| Concluídos `[x]`    | 86    |
-| Pendentes `[ ]`     | 93    |
-| Não aplicáveis `[~]`| 10    |
+| Concluídos `[x]`    | 88    |
+| Pendentes `[ ]`     | 94    |
+| Não aplicáveis `[~]`| 12    |
 | Em dúvida `[?]`     | 1     |
 
-**MVP:** ~70% dos itens aplicáveis do MVP concluídos (Blocos 1-3). **Ciclo pós-MVP (Bloco 4):** 80 itens abertos (E1-E16), nenhum iniciado.
+**MVP:** ~85% dos itens aplicáveis do MVP concluídos (Blocos 1-3; 88 de 103 itens aplicáveis — restam a Fase 4 QA visual da apresentação v2 e a Fase 7 deploy do `.exe`). **Ciclo pós-MVP (Bloco 4):** 80 itens abertos (E1-E16), nenhum iniciado.
 
 **Status macro:**
 - Fases 1-6 (MVP): ✅ totalmente concluídas
