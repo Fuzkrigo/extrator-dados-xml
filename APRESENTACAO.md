@@ -79,7 +79,7 @@ Validação com um lote real de **39.793 XMLs**:
 ## Slide 8 — Escopo atual e próximos passos
 
 - **Concluído e validado:** NFE (o tipo de maior volume e complexidade).
-- **Na fila** (ordem de complexidade): REINF PJ, REINF PF, CTE, CTE Complementar, DI.
+- **Na fila** (ordem definida para o ciclo): CTE, DI, REINF PJ, REINF PF, CTE Complementar.
 - Cada novo tipo reaproveita a base já pronta — um botão por vez é habilitado.
 - Meta final: **release v1.0.0**, com os 6 tipos migrados e paridade funcional total com a ferramenta VBA legada.
 

@@ -3,7 +3,7 @@
 **Projeto:** Extrator de XMLs Fiscais (`extrator-xmls`)
 **Responsável:** Bruno Krieger
 **Início:** 2026-05-04
-**Status:** MVP NFE concluído, validado em produção (39.793 XMLs reais) e integrado ao Excel. Iniciando o ciclo pós-MVP pelo módulo REINF PJ (R-4020).
+**Status:** MVP NFE concluído, validado em produção (39.793 XMLs reais) e integrado ao Excel. Iniciando o ciclo pós-MVP pelo módulo CTE.
 
 > Documento vivo. Consolida o porquê do projeto, o que foi entregue em cada fase e o cotejo entre o cronograma estimado e o executado. Decisões técnicas datadas ficam em `ROADMAP.md`; diagramas em `ARCHITECTURE.md`; detalhamento de API e configuração em `DOCUMENTACAO-TECNICA.md`.
 
@@ -45,7 +45,7 @@ MVP focado em **NFE** — maior volume, maior complexidade (106 colunas, CST ext
 
 ### 1.5. Status atual
 
-O **MVP NFE está concluído e validado**; o único pendente é o deploy final do `.exe` (passo manual). O projeto entra agora no **ciclo pós-MVP**, que migra os cinco tipos restantes reusando a base já pronta. A ordem, por complexidade crescente, é: **REINF PJ → REINF PF → CTE → CTE Complementar → DI**, encerrando na release **v1.0.0** (paridade funcional total com o VBA legado). Cada módulo segue o tri-passo TDD → Implementação → Refatoração/Segurança/Validação. Detalhes no `ROADMAP.md` (seção 5.2) e no `CHECKLIST.md` (Bloco 4).
+O **MVP NFE está concluído e validado**; o único pendente é o deploy final do `.exe` (passo manual). O projeto entra agora no **ciclo pós-MVP**, que migra os cinco tipos restantes reusando a base já pronta. A ordem, definida pelo responsável do projeto, é: **CTE → DI → REINF PJ → REINF PF → CTE Complementar**, encerrando na release **v1.0.0** (paridade funcional total com o VBA legado). Cada módulo segue o tri-passo TDD → Implementação → Refatoração/Segurança/Validação. Detalhes no `ROADMAP.md` (seção 5.2) e no `CHECKLIST.md` (Bloco 4).
 
 ---
 
@@ -102,16 +102,18 @@ O MVP foi executado dentro da faixa estimada. Surgiram dois trabalhos não previ
 
 ### 4.2. Migrações pós-MVP (estimado)
 
+Na ordem de execução definida para o ciclo pós-MVP:
+
 | Tipo | Estimado |
 | --- | --- |
+| CTE | 4 a 6 h |
+| DI | 8 a 10 h |
 | REINF PJ (R-4020) | 6 a 8 h |
 | REINF PF (R-4010) | 8 a 10 h |
-| CTE | 4 a 6 h |
 | CTE Complementar | 2 a 3 h |
-| DI | 8 a 10 h |
 | **Total restante** | **28 a 37 h** |
 
-**Total do projeto (6 tipos):** 50 a 70 h de trabalho ativo. O módulo REINF PJ (R-4020) é o próximo a ser desenvolvido.
+**Total do projeto (6 tipos):** 50 a 70 h de trabalho ativo. O módulo CTE é o próximo a ser desenvolvido.
 
 ---
 
@@ -132,5 +134,5 @@ Critérios complementares atendidos: cobertura acima da meta (94% vs 70%), `.exe
 ## 6. Próximos Passos
 
 1. Deploy final do `.exe` em `S:\...\0 - Executáveis\` e smoke test em máquina de outro usuário.
-2. Iniciar o módulo **REINF PJ (R-4020)** (namespace dinâmico, ~80 campos) reusando `xml_utils` e `writer`.
-3. Seguir a ordem de migração do roadmap: REINF PJ → REINF PF → CTE → CTE Complementar → DI, encerrando na release v1.0.0.
+2. Iniciar o módulo **CTE** (32 colunas, sem problemas de encoding) reusando `xml_utils` e `writer`.
+3. Seguir a ordem de migração do roadmap: CTE → DI → REINF PJ → REINF PF → CTE Complementar, encerrando na release v1.0.0.

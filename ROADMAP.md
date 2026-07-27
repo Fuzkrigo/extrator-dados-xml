@@ -12,7 +12,7 @@
 | Nome técnico   | `extrator-xmls`                                                                      |
 | Data de início | 2026-05-04                                                                           |
 | Responsável    | Bruno Krieger                                                                        |
-| Status atual   | MVP NFE concluído e validado (39.793 XMLs reais). Fases 1-9 fechadas. Iniciando o ciclo pós-MVP com o módulo REINF PJ (R-4020). |
+| Status atual   | MVP NFE concluído e validado (39.793 XMLs reais). Fases 1-9 fechadas. Iniciando o ciclo pós-MVP com o módulo CTE. |
 | Tipo           | Refatoração grande (VBA legado → Python + Excel)                                     |
 | Raiz           | `C:\Users\bruno.krieger\Desktop\FERTIPAR\0 - Claude\0 - Apps\01 - Refatoração XMLs\` |
 
@@ -158,7 +158,7 @@ NFE foi escolhido como MVP por ser o de maior volume, maior complexidade e maior
 
 ### 5.2. Ciclo pós-MVP — 5 módulos + release v1.0.0
 
-Ordem por complexidade crescente. Cada módulo segue o mesmo **tri-passo**: **TDD → Implementação → Refatoração + Segurança + Validação**. Milestones no GitHub/Linear: `v0.2.0` (REINF PJ) … `v0.6.0` (DI), consolidadas em `v1.0.0`.
+Ordem definida pelo responsável do projeto: **CTE → DI → REINF PJ → REINF PF → CTE Complementar**. Cada módulo segue o mesmo **tri-passo**: **TDD → Implementação → Refatoração + Segurança + Validação**. Milestones no GitHub/Linear: `v0.2.0` (CTE) … `v0.6.0` (CTE Complementar), consolidadas em `v1.0.0`.
 
 O tri-passo por módulo:
 - **TDD:** fixtures sintéticas do tipo, testes de parser e writer escritos antes do código, RED confirmado.
@@ -167,11 +167,11 @@ O tri-passo por módulo:
 
 | # | Módulo | Milestone | Particularidades técnicas |
 | - | ------ | --------- | ------------------------- |
-| 1 | **REINF PJ R-4020** | `v0.2.0` | Namespace **dinâmico** (descoberto em runtime via `NamespaceURI` — cobre v2_01_01, v2_01_02 etc.), ~80 campos. Primeiro evento eSocial/REINF do pipeline. |
-| 2 | **REINF PF R-4010** | `v0.3.0` | Namespace **fixo** (`v2_01_02`), 135 campos. Contém **CPF** → exige revisão LGPD adicional na etapa de segurança. |
-| 3 | **CTE** | `v0.4.0` | 32 colunas, sem problemas de encoding. Base para o CTE Complementar. |
-| 4 | **CTE Complementar** | `v0.5.0` | Depende do CTE; cross-reference (chave do CT-e original) resolvido via lookup em Python. |
-| 5 | **DI** | `v0.6.0` | **Encoding detection** (leitura ISO-8859-1 byte-a-byte), stripping de control chars, 106 colunas. O mais delicado quanto a leitura de arquivo. |
+| 1 | **CTE** | `v0.2.0` | 32 colunas, sem problemas de encoding. Base para o CTE Complementar (módulo #5). |
+| 2 | **DI** | `v0.3.0` | **Encoding detection** (leitura ISO-8859-1 byte-a-byte), stripping de control chars, 106 colunas. O mais delicado quanto a leitura de arquivo. |
+| 3 | **REINF PJ R-4020** | `v0.4.0` | Namespace **dinâmico** (descoberto em runtime via `NamespaceURI` — cobre v2_01_01, v2_01_02 etc.), ~80 campos. Primeiro evento eSocial/REINF do pipeline. |
+| 4 | **REINF PF R-4010** | `v0.5.0` | Namespace **fixo** (`v2_01_02`), 135 campos. Contém **CPF** → exige revisão LGPD adicional na etapa de segurança. |
+| 5 | **CTE Complementar** | `v0.6.0` | Depende do CTE (módulo #1); cross-reference (chave do CT-e original) resolvido via lookup em Python. Como o intervalo entre os dois módulos é grande, revalidar o parser do CT-e ao implementar o cross-reference. |
 
 **Consolidação v1.0.0:** benchmarks finais dos 6 tipos, apresentação atualizada, deploy consolidado do `.exe` em `S:\...\0 - Executáveis\`, release notes. Marca a paridade funcional total com o VBA legado.
 
@@ -222,4 +222,4 @@ O tri-passo por módulo:
 | 2026-05-11 | Refatoração do `_apply_layout` em `writer.py` para autofit performático: passa `rows` direto (em vez de `num_rows`), itera dicts em memória (sem `ws.cell()`), pula scan em `DATE_COLUMNS` e `PERCENT_COLUMNS` (larguras fixas em 35), calcula largura monetária matematicamente via `_money_len`, ignora `MISSING` no cálculo (evita contaminação por `"-----"` de 23 chars), usa label PT-BR como piso de largura. Tempo de autofit caiu de ~10s para ~0.5s em 54k linhas. | Performance: a versão anterior com `ws.cell()` × 5.7M chamadas era lenta. Visual: autofit antes contaminava por chave técnica e `MISSING`, gerando colunas mal dimensionadas. |
 | 2026-05-11 | `MONETARY_COLUMNS` expandido de 20 para 38 colunas em `writer.py` — incluídas `vICMSDeson`, `vICMSDeson_det`, `vFCP` e 15 colunas IBS/CBS totais (`IBSCBSTot_*`). `PERCENT_FORMAT` mudado para `'0.0000"%"'` (4 casas decimais em vez de 2). | Reforma tributária: novas colunas IBS/CBS precisam de formato monetário. Precisão maior nas alíquotas conforme solicitação do responsável. |
 | 2026-07-24 | Reconciliação documental com a skill `iniciar-projeto` atualizada: `PLANEJAMENTO.md` renomeado para `ROADMAP.md`; criados na raiz os cinco documentos formais `ARCHITECTURE.md`, `RESUMO-EXECUTIVO.md`, `DOCUMENTACAO-TECNICA.md`, `MANUAL.md` e `APRESENTACAO.md`. Os documentos de `docs/` (01, 02, 04, 05) permanecem como fonte histórica; o `.pptx` (03) segue como artefato final da apresentação. | Alinhamento ao novo padrão de nomenclatura e separação de documentos da skill, antes de iniciar o módulo CTE. |
-| 2026-07-27 | Reescrita do ROADMAP e do CHECKLIST para o ciclo pós-MVP: seção 5 reorganizada (MVP marcado como concluído; 5 módulos detalhados com o tri-passo TDD → Implementação → Refatoração/Segurança/Validação e release v1.0.0); CHECKLIST ganhou o Bloco 4 (E1-E16). Provisionamento de milestones `v0.2.0`..`v1.0.0` no GitHub/Linear. Ordem confirmada: REINF PJ → REINF PF → CTE → CTE Comp → DI. | Fechamento formal do MVP e abertura do ciclo pós-MVP; a ordem por complexidade crescente prioriza os módulos REINF (namespace) antes dos de encoding (DI). Ajuste do "próximo módulo" de CTE para REINF PJ, alinhando com a ordem da seção 5.2. |
+| 2026-07-27 | Reescrita do ROADMAP e do CHECKLIST para o ciclo pós-MVP: seção 5 reorganizada (MVP marcado como concluído; 5 módulos detalhados com o tri-passo TDD → Implementação → Refatoração/Segurança/Validação e release v1.0.0); CHECKLIST ganhou o Bloco 4 (E1-E16). Provisionamento de milestones `v0.2.0`..`v1.0.0` no GitHub/Linear. **Ordem definitiva, retificada nesta mesma data após revisão do responsável: CTE (`v0.2.0`) → DI (`v0.3.0`) → REINF PJ R-4020 (`v0.4.0`) → REINF PF R-4010 (`v0.5.0`) → CTE Complementar (`v0.6.0`) → consolidação `v1.0.0`.** Uma versão intermediária deste documento chegou a registrar REINF PJ como primeiro módulo; foi corrigida. | Fechamento formal do MVP e abertura do ciclo pós-MVP. A ordem é decisão do responsável do projeto — não deriva de complexidade crescente nem de qualquer outro critério técnico. O CTE Complementar permanece após o CTE por dependência real (cross-reference da chave do CT-e original). |

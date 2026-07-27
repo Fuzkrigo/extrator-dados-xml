@@ -32,7 +32,7 @@ Tudo é disparado por um botão dentro do Excel. Você não precisa instalar nad
    - o tempo total.
 6. A planilha de resultado abre automaticamente, em uma janela separada, e já fica salva na sua pasta **Downloads** com um nome do tipo `extrator-xmls_nfe_AAAA-MM-DD_HHMMSS.xlsx`.
 
-Os cinco botões dos outros tipos de documento ainda não estão disponíveis: ao clicar, mostram um aviso de "Disponível na próxima versão". Serão liberados **progressivamente**, um por vez, conforme cada módulo (milestone) é concluído, na ordem: REINF PJ, REINF PF, CTE, CTE Complementar e DI. Cada nova versão do executável habilita o botão correspondente.
+Os cinco botões dos outros tipos de documento ainda não estão disponíveis: ao clicar, mostram um aviso de "Disponível na próxima versão". Serão liberados **progressivamente**, um por vez, conforme cada módulo (milestone) é concluído, na ordem: CTE, DI, REINF PJ, REINF PF e CTE Complementar. Cada nova versão do executável habilita o botão correspondente.
 
 ---
 

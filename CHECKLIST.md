@@ -178,68 +178,19 @@
 
 ## Bloco 4 — Ciclo pós-MVP por módulo
 
-Cada módulo segue o tri-passo TDD → Implementação → Refatoração + Segurança + Validação. Numeração de etapas contínua entre milestones (E1-E16). Milestones GitHub/Linear: `v0.2.0`..`v0.6.0`, consolidadas em `v1.0.0`.
+Cada módulo segue o tri-passo TDD → Implementação → Refatoração + Segurança + Validação. Numeração de etapas contínua entre milestones (E1-E16). Milestones GitHub/Linear: `v0.2.0`..`v0.6.0`, consolidadas em `v1.0.0`. Ordem definida pelo responsável do projeto: CTE → DI → REINF PJ → REINF PF → CTE Complementar.
 
-### Módulo 1 — REINF PJ R-4020 (milestone `v0.2.0`)
+### Módulo 1 — CTE (milestone `v0.2.0`)
 
-Namespace dinâmico (descoberto em runtime via `NamespaceURI`), ~80 campos.
+32 colunas, sem problemas de encoding. Base para o CTE Complementar (módulo 5).
 
 #### E1 — TDD
-- [ ] Fixtures sintéticas do R-4020 em `tests/fixtures/` (ao menos: evento simples, múltiplas `<ideEstab>`/`<ide*>`, tags ausentes)
-- [ ] `test_reinf_pj_parser.py` — parse por fixture + parse_folder
-- [ ] Testes de writer para as colunas do R-4020
-- [ ] RED confirmado via `pytest`
-
-#### E2 — Implementação
-- [ ] `src/parsers/reinf_pj_parser.py` — `parse_single_file` + `parse_folder`
-- [ ] Suporte a namespace dinâmico em `load_xml`/`xml_utils.py` (descoberta em runtime)
-- [ ] Colunas, labels e lookups do R-4020 em `config.py`
-- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
-- [ ] Registro do parser em `PARSERS` (`main.py`)
-- [ ] Habilitar botão "Importar REINF PJ" no VBA
-- [ ] Rebuild do `.exe`
-
-#### E3 — Refatoração + Segurança + Validação
-- [ ] Refino DRY/KISS pós-feature
-- [ ] Revisão com o agente `security-reviewer`
-- [ ] Validação com amostra real de R-4020
-- [ ] Hash de paridade vs VBA documentado
-
-### Módulo 2 — REINF PF R-4010 (milestone `v0.3.0`)
-
-Namespace fixo (`v2_01_02`), 135 campos. Contém CPF → revisão LGPD adicional.
-
-#### E4 — TDD
-- [ ] Fixtures sintéticas do R-4010 em `tests/fixtures/`
-- [ ] `test_reinf_pf_parser.py` — parse por fixture + parse_folder
-- [ ] Testes de writer para as colunas do R-4010
-- [ ] RED confirmado via `pytest`
-
-#### E5 — Implementação
-- [ ] `src/parsers/reinf_pf_parser.py` — `parse_single_file` + `parse_folder`
-- [ ] Colunas (135), labels e lookups do R-4010 em `config.py`
-- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
-- [ ] Registro do parser em `PARSERS` (`main.py`)
-- [ ] Habilitar botão "Importar REINF PF" no VBA
-- [ ] Rebuild do `.exe`
-
-#### E6 — Refatoração + Segurança + Validação
-- [ ] Refino DRY/KISS pós-feature
-- [ ] Revisão com o agente `security-reviewer` — **inclui revisão LGPD do CPF** (não logar, não expor)
-- [ ] Validação com amostra real de R-4010
-- [ ] Hash de paridade vs VBA documentado
-
-### Módulo 3 — CTE (milestone `v0.4.0`)
-
-32 colunas, sem problemas de encoding. Base para o CTE Complementar.
-
-#### E7 — TDD
 - [ ] Fixtures sintéticas de CT-e em `tests/fixtures/`
 - [ ] `test_cte_parser.py` — parse por fixture + parse_folder
 - [ ] Testes de writer para as 32 colunas do CT-e
 - [ ] RED confirmado via `pytest`
 
-#### E8 — Implementação
+#### E2 — Implementação
 - [ ] `src/parsers/cte_parser.py` — `parse_single_file` + `parse_folder`
 - [ ] Namespace do CT-e (`CTE_NS_BYTES`) em `xml_utils.py`
 - [ ] Colunas (32), labels e lookups do CT-e em `config.py`
@@ -248,49 +199,24 @@ Namespace fixo (`v2_01_02`), 135 campos. Contém CPF → revisão LGPD adicional
 - [ ] Habilitar botão "Importar CTE" no VBA
 - [ ] Rebuild do `.exe`
 
-#### E9 — Refatoração + Segurança + Validação
+#### E3 — Refatoração + Segurança + Validação
 - [ ] Refino DRY/KISS pós-feature
 - [ ] Revisão com o agente `security-reviewer`
 - [ ] Validação com amostra real de CT-e
 - [ ] Hash de paridade vs VBA documentado
 
-### Módulo 4 — CTE Complementar (milestone `v0.5.0`)
-
-Depende do CTE; cross-reference (chave do CT-e original) via lookup em Python.
-
-#### E10 — TDD
-- [ ] Fixtures sintéticas de CT-e Complementar em `tests/fixtures/` (incluindo referência a CT-e original)
-- [ ] `test_cte_comp_parser.py` — parse por fixture + parse_folder + cross-reference
-- [ ] Testes do lookup de cross-reference
-- [ ] RED confirmado via `pytest`
-
-#### E11 — Implementação
-- [ ] `src/parsers/cte_comp_parser.py` — `parse_single_file` + `parse_folder`
-- [ ] Lookup de cross-reference (chave do CT-e original) em Python
-- [ ] Colunas, labels e lookups do CT-e Complementar em `config.py`
-- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
-- [ ] Registro do parser em `PARSERS` (`main.py`)
-- [ ] Habilitar botão "Importar CTE Comp." no VBA
-- [ ] Rebuild do `.exe`
-
-#### E12 — Refatoração + Segurança + Validação
-- [ ] Refino DRY/KISS pós-feature
-- [ ] Revisão com o agente `security-reviewer`
-- [ ] Validação com amostra real de CT-e Complementar
-- [ ] Hash de paridade vs VBA documentado
-
-### Módulo 5 — DI (milestone `v0.6.0`)
+### Módulo 2 — DI (milestone `v0.3.0`)
 
 Encoding detection (ISO-8859-1 byte-a-byte), stripping de control chars, 106 colunas.
 
-#### E13 — TDD
+#### E4 — TDD
 - [ ] Fixtures sintéticas de DI em `tests/fixtures/` (incluindo encoding ISO-8859-1 e control chars)
 - [ ] `test_di_parser.py` — parse por fixture + parse_folder
 - [ ] Testes de encoding detection + stripping de control chars
 - [ ] Testes de writer para as 106 colunas da DI
 - [ ] RED confirmado via `pytest`
 
-#### E14 — Implementação
+#### E5 — Implementação
 - [ ] `src/parsers/di_parser.py` — `parse_single_file` + `parse_folder`
 - [ ] Encoding detection + stripping de control chars em `xml_utils.py`
 - [ ] Colunas (106), labels e lookups da DI em `config.py`
@@ -299,10 +225,84 @@ Encoding detection (ISO-8859-1 byte-a-byte), stripping de control chars, 106 col
 - [ ] Habilitar botão "Importar DI" no VBA
 - [ ] Rebuild do `.exe`
 
-#### E15 — Refatoração + Segurança + Validação
+#### E6 — Refatoração + Segurança + Validação
 - [ ] Refino DRY/KISS pós-feature
 - [ ] Revisão com o agente `security-reviewer`
 - [ ] Validação com amostra real de DI
+- [ ] Hash de paridade vs VBA documentado
+
+### Módulo 3 — REINF PJ R-4020 (milestone `v0.4.0`)
+
+Namespace dinâmico (descoberto em runtime via `NamespaceURI`), ~80 campos.
+
+#### E7 — TDD
+- [ ] Fixtures sintéticas do R-4020 em `tests/fixtures/` (ao menos: evento simples, múltiplas `<ideEstab>`/`<ide*>`, tags ausentes)
+- [ ] `test_reinf_pj_parser.py` — parse por fixture + parse_folder
+- [ ] Testes de writer para as colunas do R-4020
+- [ ] RED confirmado via `pytest`
+
+#### E8 — Implementação
+- [ ] `src/parsers/reinf_pj_parser.py` — `parse_single_file` + `parse_folder`
+- [ ] Suporte a namespace dinâmico em `load_xml`/`xml_utils.py` (descoberta em runtime)
+- [ ] Colunas, labels e lookups do R-4020 em `config.py`
+- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
+- [ ] Registro do parser em `PARSERS` (`main.py`)
+- [ ] Habilitar botão "Importar REINF PJ" no VBA
+- [ ] Rebuild do `.exe`
+
+#### E9 — Refatoração + Segurança + Validação
+- [ ] Refino DRY/KISS pós-feature
+- [ ] Revisão com o agente `security-reviewer`
+- [ ] Validação com amostra real de R-4020
+- [ ] Hash de paridade vs VBA documentado
+
+### Módulo 4 — REINF PF R-4010 (milestone `v0.5.0`)
+
+Namespace fixo (`v2_01_02`), 135 campos. Contém CPF → revisão LGPD adicional.
+
+#### E10 — TDD
+- [ ] Fixtures sintéticas do R-4010 em `tests/fixtures/`
+- [ ] `test_reinf_pf_parser.py` — parse por fixture + parse_folder
+- [ ] Testes de writer para as colunas do R-4010
+- [ ] RED confirmado via `pytest`
+
+#### E11 — Implementação
+- [ ] `src/parsers/reinf_pf_parser.py` — `parse_single_file` + `parse_folder`
+- [ ] Colunas (135), labels e lookups do R-4010 em `config.py`
+- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
+- [ ] Registro do parser em `PARSERS` (`main.py`)
+- [ ] Habilitar botão "Importar REINF PF" no VBA
+- [ ] Rebuild do `.exe`
+
+#### E12 — Refatoração + Segurança + Validação
+- [ ] Refino DRY/KISS pós-feature
+- [ ] Revisão com o agente `security-reviewer` — **inclui revisão LGPD do CPF** (não logar, não expor)
+- [ ] Validação com amostra real de R-4010
+- [ ] Hash de paridade vs VBA documentado
+
+### Módulo 5 — CTE Complementar (milestone `v0.6.0`)
+
+Depende do CTE (módulo 1); cross-reference (chave do CT-e original) via lookup em Python. Intervalo grande entre os dois módulos — revalidar o parser do CT-e antes de implementar o cross-reference.
+
+#### E13 — TDD
+- [ ] Fixtures sintéticas de CT-e Complementar em `tests/fixtures/` (incluindo referência a CT-e original)
+- [ ] `test_cte_comp_parser.py` — parse por fixture + parse_folder + cross-reference
+- [ ] Testes do lookup de cross-reference
+- [ ] RED confirmado via `pytest`
+
+#### E14 — Implementação
+- [ ] `src/parsers/cte_comp_parser.py` — `parse_single_file` + `parse_folder`
+- [ ] Lookup de cross-reference (chave do CT-e original) em Python
+- [ ] Colunas, labels e lookups do CT-e Complementar em `config.py`
+- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
+- [ ] Registro do parser em `PARSERS` (`main.py`)
+- [ ] Habilitar botão "Importar CTE Comp." no VBA
+- [ ] Rebuild do `.exe`
+
+#### E15 — Refatoração + Segurança + Validação
+- [ ] Refino DRY/KISS pós-feature
+- [ ] Revisão com o agente `security-reviewer`
+- [ ] Validação com amostra real de CT-e Complementar
 - [ ] Hash de paridade vs VBA documentado
 
 ### Consolidação v1.0.0 (milestone `v1.0.0`)
@@ -332,4 +332,4 @@ Encoding detection (ISO-8859-1 byte-a-byte), stripping de control chars, 106 col
 - Fase 7 (MVP): ⏳ núcleo Python pronto, build feito, validação real OK; resta o deploy final (passo manual do responsável)
 - Fase 8 (MVP): ✅ concluída — refatoração com regressão zero (hash MD5 idêntico ao baseline)
 - Fase 9 (MVP): ✅ concluída — XXE/billion laughs corrigidos com `_SAFE_PARSER`; LGPD/OWASP avaliados; sem itens críticos pendentes
-- Bloco 4 (pós-MVP): ⬜ não iniciado — próximo passo é o módulo REINF PJ (E1-E3)
+- Bloco 4 (pós-MVP): ⬜ não iniciado — próximo passo é o módulo CTE (E1-E3)
