@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe33240312345678000100550010000007891234567892" versao="4.00">
+      <ide>
+        <cUF>33</cUF>
+        <natOp>REMESSA</natOp>
+        <mod>55</mod>
+        <serie>1</serie>
+        <nNF>789</nNF>
+        <dhEmi>2024-03-10T08:00:00-03:00</dhEmi>
+        <tpEmis>1</tpEmis>
+        <finNFe>3</finNFe>
+        <tpAmb>2</tpAmb>
+      </ide>
+      <emit>
+        <CNPJ>55666777000122</CNPJ>
+        <xNome>TRANSPORTADORA TESTE</xNome>
+        <CRT>1</CRT>
+      </emit>
+      <dest>
+        <CNPJ>88999000000133</CNPJ>
+        <xNome>CLIENTE FINAL</xNome>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>X99</cProd>
+          <xProd>PRODUTO SEM IMPOSTOS DETALHADOS</xProd>
+          <NCM>84339090</NCM>
+          <CFOP>6102</CFOP>
+          <uCom>PC</uCom>
+          <qCom>5.0000</qCom>
+          <vProd>750.00</vProd>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMSSN102>
+              <orig>0</orig>
+              <CSOSN>102</CSOSN>
+            </ICMSSN102>
+          </ICMS>
+          <PIS>
+            <PISOutr>
+              <CST>99</CST>
+            </PISOutr>
+          </PIS>
+          <COFINS>
+            <COFINSOutr>
+              <CST>99</CST>
+            </COFINSOutr>
+          </COFINS>
+        </imposto>
+      </det>
+      <total>
+        <ICMSTot>
+          <vBC>0.00</vBC>
+          <vICMS>0.00</vICMS>
+          <vProd>750.00</vProd>
+          <vFrete>0.00</vFrete>
+          <vSeg>0.00</vSeg>
+          <vDesc>0.00</vDesc>
+          <vII>0.00</vII>
+          <vIPI>0.00</vIPI>
+          <vPIS>0.00</vPIS>
+          <vCOFINS>0.00</vCOFINS>
+          <vNF>750.00</vNF>
+        </ICMSTot>
+      </total>
+      <transp>
+        <modFrete>9</modFrete>
+      </transp>
+    </infNFe>
+  </NFe>
+  <protNFe versao="4.00">
+    <infProt>
+      <nProt>133240000009999</nProt>
+      <dhRecbto>2024-03-10T08:05:00-03:00</dhRecbto>
+      <cStat>100</cStat>
+      <xMotivo>Autorizado o uso da NF-e</xMotivo>
+    </infProt>
+  </protNFe>
+</nfeProc>
