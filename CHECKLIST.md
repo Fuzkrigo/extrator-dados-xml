@@ -47,7 +47,7 @@
 - [x] QA de conteúdo via markitdown
 - [x] QA visual no PowerPoint (validação manual pelo responsável) — paleta Fertipar + logo aprovada
 - [x] **Pós-projeto:** apresentação v2 gerada em `docs/03_apresentacao.pptx` — 10 slides reformulados com benchmarks reais (39.793 XMLs, 14×, 29/30 paridade, 94% cobertura), lições aprendidas e roadmap dos 5 próximos documentos
-- [ ] QA visual da v2 no PowerPoint (passo do responsável)
+- [x] QA visual da v2 no PowerPoint — aprovado pelo responsável em 2026-07-27
 
 ### Fase 5 — Plan Mode
 - [x] Entrar em Plan Mode antes da implementação
@@ -94,7 +94,7 @@
 - [x] Rebuild com `--windowed` para produção (sem janela CMD) — `dist/extrator-xmls.exe` 12 MB, smoke test OK, hash idêntico ao baseline
 - [x] VBA: importar `ModProcessar.bas` no `.xlsm` + criar 6 botões (concluído pelo responsável — 2026-05-13)
 - [x] Teste local do `.xlsm` chamando `dist/extrator-xmls.exe` — funcionando conforme esperado
-- [ ] Deploy `.exe` em `S:\...\0 - Executáveis\` (passo do responsável — produção final)
+- [x] Deploy `.exe` em `S:\...\0 - Executáveis\` — confirmado em 2026-07-27 (arquivo presente na rede)
 
 ### Fase 8 — Refatoração Contínua
 - [x] Avaliar extração de helpers comuns que serão reutilizados pelos próximos 5 parsers — `format_cnpj/ncm/cest`, `parse_date` movidos de `nfe_parser.py` para `xml_utils.py`
@@ -320,16 +320,13 @@ Depende do CTE (módulo 1); cross-reference (chave do CT-e original) via lookup 
 
 | Marcador            | Total |
 | ------------------- | ----- |
-| Concluídos `[x]`    | 88    |
-| Pendentes `[ ]`     | 94    |
+| Concluídos `[x]`    | 90    |
+| Pendentes `[ ]`     | 92    |
 | Não aplicáveis `[~]`| 12    |
 | Em dúvida `[?]`     | 1     |
 
-**MVP:** ~85% dos itens aplicáveis do MVP concluídos (Blocos 1-3; 88 de 103 itens aplicáveis — restam a Fase 4 QA visual da apresentação v2 e a Fase 7 deploy do `.exe`). **Ciclo pós-MVP (Bloco 4):** 80 itens abertos (E1-E16), nenhum iniciado.
+**MVP (Blocos 1-3):** 100% dos itens aplicáveis concluídos (90 de 103; os 13 restantes são `[~]` não aplicáveis ou `[?]` em dúvida). **Ciclo pós-MVP (Bloco 4):** 80 itens abertos (E1-E16), nenhum iniciado.
 
 **Status macro:**
-- Fases 1-6 (MVP): ✅ totalmente concluídas
-- Fase 7 (MVP): ⏳ núcleo Python pronto, build feito, validação real OK; resta o deploy final (passo manual do responsável)
-- Fase 8 (MVP): ✅ concluída — refatoração com regressão zero (hash MD5 idêntico ao baseline)
-- Fase 9 (MVP): ✅ concluída — XXE/billion laughs corrigidos com `_SAFE_PARSER`; LGPD/OWASP avaliados; sem itens críticos pendentes
-- Bloco 4 (pós-MVP): ⬜ não iniciado — próximo passo é o módulo CTE (E1-E3)
+- Fases 1-9 (MVP): ✅ totalmente concluídas — deploy do `.exe` em `S:\...\0 - Executáveis\` e QA visual da v2 da apresentação confirmados em 2026-07-27
+- Bloco 4 (pós-MVP): ⬜ não iniciado — próximo passo é o módulo CTE (E1 — TDD)
