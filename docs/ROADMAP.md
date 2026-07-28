@@ -66,13 +66,18 @@ Estrutura adotada:
 ├── extrator-xmls.log            ← log dev (prod vai pra S:\)
 ├── extrator-xmls.spec           ← config PyInstaller
 ├── requirements.txt
-├── ROADMAP.md
-├── ARCHITECTURE.md
-├── RESUMO-EXECUTIVO.md
-├── DOCUMENTACAO-TECNICA.md
-├── MANUAL.md
-├── APRESENTACAO.md
-├── CHECKLIST.md
+├── docs/                        ← documentação do projeto
+│   ├── ROADMAP.md
+│   ├── ARCHITECTURE.md
+│   ├── RESUMO-EXECUTIVO.md
+│   ├── DOCUMENTACAO-TECNICA.md
+│   ├── MANUAL.md
+│   ├── APRESENTACAO.md
+│   ├── CHECKLIST.md
+│   ├── 03_apresentacao.pptx     ← artefato de apresentação
+│   ├── 04_plan-mode.md          ← histórico do Plan Mode
+│   └── 05_vba-instrucoes.md     ← instruções de integração VBA
+├── README.md                    ← visão geral do repositório
 └── CLAUDE.md                    ← instruções específicas do projeto
 ```
 
