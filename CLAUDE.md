@@ -9,7 +9,7 @@
 
 Refatorar a ferramenta VBA `Legado/3 - Relatório de dados XML.xlsm` para Python (compilado em `.exe` via PyInstaller) com Excel como front-end. Migra a extração de dados de 6 tipos de documentos fiscais XML brasileiros (NFE, CTE, CTE Comp, DI, REINF PF, REINF PJ). MVP focado em NFE (~10.000 arquivos por execução, criticidade fiscal). Critério: combinação equilibrada de performance, paridade de dados e confiabilidade.
 
-Para contexto completo: ver [ROADMAP.md](ROADMAP.md), [RESUMO-EXECUTIVO.md](RESUMO-EXECUTIVO.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DOCUMENTACAO-TECNICA.md](DOCUMENTACAO-TECNICA.md), [MANUAL.md](MANUAL.md) e [docs/04_plan-mode.md](docs/04_plan-mode.md) (histórico do Plan Mode).
+Para contexto completo: ver [ROADMAP.md](docs/ROADMAP.md), [RESUMO-EXECUTIVO.md](docs/RESUMO-EXECUTIVO.md), [ARCHITECTURE.md](docs/ARCHITECTURE.md), [DOCUMENTACAO-TECNICA.md](docs/DOCUMENTACAO-TECNICA.md), [MANUAL.md](docs/MANUAL.md) e [docs/04_plan-mode.md](docs/04_plan-mode.md) (histórico do Plan Mode).
 
 ---
 
@@ -155,7 +155,7 @@ Pastas com `<50` arquivos rodam **sequencial** (overhead de spawn de processos n
 
 ## 5. Histórico de decisões
 
-Não duplicar aqui. Decisões registradas em [ROADMAP.md](ROADMAP.md) seção 7 ("Histórico de mudanças do plano") e [docs/04_plan-mode.md](docs/04_plan-mode.md).
+Não duplicar aqui. Decisões registradas em [ROADMAP.md](docs/ROADMAP.md) seção 7 ("Histórico de mudanças do plano") e [docs/04_plan-mode.md](docs/04_plan-mode.md).
 
 ---
 

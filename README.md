@@ -21,7 +21,7 @@ O projeto está no **ciclo pós-MVP**, migrando os cinco tipos restantes na orde
 | REINF PF (R-4010) | `v0.5.0` | Planejado |
 | CTE Complementar | `v0.6.0` | Planejado |
 
-A release `v1.0.0` consolida a paridade funcional total com a ferramenta legada. Detalhamento em [ROADMAP.md](ROADMAP.md) e [CHECKLIST.md](CHECKLIST.md).
+A release `v1.0.0` consolida a paridade funcional total com a ferramenta legada. Detalhamento em [ROADMAP.md](docs/ROADMAP.md) e [CHECKLIST.md](docs/CHECKLIST.md).
 
 ---
 
@@ -31,7 +31,7 @@ A área de Inteligência de Dados Fiscais operava a planilha VBA `Legado/3 - Rel
 
 A refatoração move o processamento para Python compilado em `.exe` (PyInstaller), preservando o Excel como interface do usuário. Ganho medido de ~14x em performance, Excel livre durante a execução, XMLs problemáticos pulados e registrados em log, e cobertura de testes como contrato de comportamento.
 
-Contexto completo em [RESUMO-EXECUTIVO.md](RESUMO-EXECUTIVO.md).
+Contexto completo em [RESUMO-EXECUTIVO.md](docs/RESUMO-EXECUTIVO.md).
 
 ---
 
@@ -39,7 +39,7 @@ Contexto completo em [RESUMO-EXECUTIVO.md](RESUMO-EXECUTIVO.md).
 
 O `.xlsm` (VBA) chama `extrator-xmls.exe` por linha de comando; o Python faz o parsing paralelo dos XMLs e grava um `.xlsx` formatado, devolvendo o resultado em JSON.
 
-Sem `xlwings`, sem COM, sem Python instalado na máquina do usuário. Diagramas e decisões em [ARCHITECTURE.md](ARCHITECTURE.md).
+Sem `xlwings`, sem COM, sem Python instalado na máquina do usuário. Diagramas e decisões em [ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -99,7 +99,7 @@ python -m src.main --doc-type nfe \
     --output-file "C:\saida\relatorio.xlsx"
 ```
 
-Argumentos opcionais: `--workers N` (`0` = `cpu_count() - 1`, `1` força sequencial) e `--result-file` (grava o JSON de resultado em arquivo — obrigatório em builds `--windowed`). Contrato completo da CLI, códigos de erro e formato do JSON em [DOCUMENTACAO-TECNICA.md](DOCUMENTACAO-TECNICA.md).
+Argumentos opcionais: `--workers N` (`0` = `cpu_count() - 1`, `1` força sequencial) e `--result-file` (grava o JSON de resultado em arquivo — obrigatório em builds `--windowed`). Contrato completo da CLI, códigos de erro e formato do JSON em [DOCUMENTACAO-TECNICA.md](docs/DOCUMENTACAO-TECNICA.md).
 
 ---
 
@@ -117,19 +117,19 @@ Build de produção (sem janela de console):
 pyinstaller --onefile --windowed --name extrator-xmls src/main.py
 ```
 
-O artefato sai em `dist/extrator-xmls.exe` e é distribuído manualmente para `S:\CONTROL\FISCAL_REPORTS\10_INTELIGENCIA DE DADOS\1 - Desenvolvimento\0 - Claude\0 - Executáveis\`. Ao trocar o executável, conferir a constante `EXE_PATH` no `ModProcessar.bas` — procedimento em [MANUAL.md](MANUAL.md) seção 8.
+O artefato sai em `dist/extrator-xmls.exe` e é distribuído manualmente para `S:\CONTROL\FISCAL_REPORTS\10_INTELIGENCIA DE DADOS\1 - Desenvolvimento\0 - Claude\0 - Executáveis\`. Ao trocar o executável, conferir a constante `EXE_PATH` no `ModProcessar.bas` — procedimento em [MANUAL.md](docs/MANUAL.md) seção 8.
 
 ---
 
 ## Uso pela equipe
 
-Abrir a planilha, clicar no botão do tipo de documento, selecionar a pasta com os XMLs. O relatório abre automaticamente e fica salvo em `Downloads`. Passo a passo, leitura do relatório e solução de problemas em [MANUAL.md](MANUAL.md).
+Abrir a planilha, clicar no botão do tipo de documento, selecionar a pasta com os XMLs. O relatório abre automaticamente e fica salvo em `Downloads`. Passo a passo, leitura do relatório e solução de problemas em [MANUAL.md](docs/MANUAL.md).
 
 ---
 
 ## Testes
 
-`pytest` com fixtures sintéticas em `tests/fixtures/`. Metas de cobertura: **70% geral e 90% nos parsers**. Situação atual: **94% geral**, 93% no parser NFE, 98% no writer. Novo tipo de documento entra por TDD — testes e fixtures antes do parser, conforme o tri-passo descrito no [ROADMAP.md](ROADMAP.md) seção 5.2.
+`pytest` com fixtures sintéticas em `tests/fixtures/`. Metas de cobertura: **70% geral e 90% nos parsers**. Situação atual: **94% geral**, 93% no parser NFE, 98% no writer. Novo tipo de documento entra por TDD — testes e fixtures antes do parser, conforme o tri-passo descrito no [ROADMAP.md](docs/ROADMAP.md) seção 5.2.
 
 ---
 
@@ -137,13 +137,13 @@ Abrir a planilha, clicar no botão do tipo de documento, selecionar a pasta com 
 
 | Documento | Conteúdo |
 | --- | --- |
-| [RESUMO-EXECUTIVO.md](RESUMO-EXECUTIVO.md) | Visão executiva, impacto medido, cronograma estimado x executado |
-| [ROADMAP.md](ROADMAP.md) | Decisões arquiteturais datadas, roadmap, riscos, histórico |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Diagramas de contexto, componentes, fluxos e modelo de dados |
-| [DOCUMENTACAO-TECNICA.md](DOCUMENTACAO-TECNICA.md) | API por módulo, CLI, configuração, segurança, tratamento de erros |
-| [MANUAL.md](MANUAL.md) | Guia do usuário final e do responsável técnico |
-| [APRESENTACAO.md](APRESENTACAO.md) | Apresentação corporativa do projeto |
-| [CHECKLIST.md](CHECKLIST.md) | Execução do fluxo de fases e do ciclo pós-MVP |
+| [RESUMO-EXECUTIVO.md](docs/RESUMO-EXECUTIVO.md) | Visão executiva, impacto medido, cronograma estimado x executado |
+| [ROADMAP.md](docs/ROADMAP.md) | Decisões arquiteturais datadas, roadmap, riscos, histórico |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Diagramas de contexto, componentes, fluxos e modelo de dados |
+| [DOCUMENTACAO-TECNICA.md](docs/DOCUMENTACAO-TECNICA.md) | API por módulo, CLI, configuração, segurança, tratamento de erros |
+| [MANUAL.md](docs/MANUAL.md) | Guia do usuário final e do responsável técnico |
+| [APRESENTACAO.md](docs/APRESENTACAO.md) | Apresentação corporativa do projeto |
+| [CHECKLIST.md](docs/CHECKLIST.md) | Execução do fluxo de fases e do ciclo pós-MVP |
 
 Material histórico em `docs/`: Plan Mode (`04_plan-mode.md`), instruções de integração VBA (`05_vba-instrucoes.md`) e as versões iniciais dos documentos formais.
 
