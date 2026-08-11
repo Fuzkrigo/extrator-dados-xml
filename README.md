@@ -49,7 +49,9 @@ Sem `xlwings`, sem COM, sem Python instalado na máquina do usuário. Diagramas 
 .
 ├── src/
 │   ├── main.py              CLI (argparse), logging, dispatch de parser, saída JSON
-│   ├── config.py            NFE_COLUMNS (106), COLUMN_LABELS, lookups CST, MISSING
+│   ├── config/              package de constantes por tipo de documento
+│   │   ├── common.py        MISSING, helper lookup() — compartilhados
+│   │   └── nfe.py           NFE_COLUMNS (106), NFE_LABELS, lookups CST da NFe
 │   ├── writer.py            write_xlsx — formatação openpyxl (layout, cores, autofilter)
 │   ├── parsers/             um módulo por tipo de documento (nfe_parser.py no MVP)
 │   └── utils/xml_utils.py   load_xml, safe_text/float/aliquota, lookup_text, parser hardened

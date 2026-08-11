@@ -17,7 +17,7 @@ Para contexto completo: ver [ROADMAP.md](docs/ROADMAP.md), [RESUMO-EXECUTIVO.md]
 
 ### 2.1. REQUIRED_COLUMNS — NFE
 
-Colunas obrigatórias no output `.xlsx`. Ordem e nomes definidos em `src/config.py` constante `NFE_COLUMNS` (106 itens). Mudanças aqui exigem atualizar fixtures e testes.
+Colunas obrigatórias no output `.xlsx`. Ordem e nomes definidos em `src/config/nfe.py` constante `NFE_COLUMNS` (106 itens). Mudanças aqui exigem atualizar fixtures e testes.
 
 Validação Fail Fast no parser: se um XML não tiver as tags mínimas que mapeiam para colunas críticas (`nNF`, `chNFe`, `nItem`, `cProd`, `vProd`), o XML é considerado inválido — pulado e logado.
 
@@ -37,7 +37,7 @@ Comportamento herdado do VBA legado — preservado por compatibilidade analític
 
 ### 2.3. CST mapping
 
-Códigos CST (Código de Situação Tributária) para PIS, COFINS, IPI, ICMS são traduzidos para descrição completa via lookup tables em `src/config.py`:
+Códigos CST (Código de Situação Tributária) para PIS, COFINS, IPI, ICMS são traduzidos para descrição completa via lookup tables em `src/config/nfe.py`:
 - `CST_PIS_LOOKUP` — 30 códigos (01-99 não-contíguos)
 - `CST_COFINS_LOOKUP` — mesmos 30 códigos do PIS
 - `CST_IPI_LOOKUP` — 4 códigos (00, 49, 50, 99)
@@ -115,7 +115,7 @@ Definidas como `set`s em `src/writer.py`. Para adicionar/remover colunas, edite 
 
 ### 3.1. Defaults
 
-- `MISSING = "-----------------------"` (constante em `src/config.py`) — string usada quando tag XML opcional está ausente. Preserva semântica do VBA legado (`ValidarTag` retornava esse valor).
+- `MISSING = "-----------------------"` (constante em `src/config/common.py`) — string usada quando tag XML opcional está ausente. Preserva semântica do VBA legado (`ValidarTag` retornava esse valor). Fica em `common` porque é compartilhada por qualquer tipo de documento.
 
 ### 3.2. Naming de testes
 
@@ -142,7 +142,8 @@ Pastas com `<50` arquivos rodam **sequencial** (overhead de spawn de processos n
 
 | Arquivo                     | Responsabilidade                                             |
 | --------------------------- | ------------------------------------------------------------ |
-| `src/config.py`             | NFE_COLUMNS (106), lookup tables, MISSING                    |
+| `src/config/common.py`      | MISSING, helper `lookup()` — compartilhados por todos os tipos |
+| `src/config/nfe.py`         | NFE_COLUMNS (106), NFE_LABELS, 11 lookup tables da NFe       |
 | `src/utils/xml_utils.py`    | safe_text, safe_float, safe_aliquota, cst_icms, load_nfe_xml |
 | `src/parsers/nfe_parser.py` | parse_single_file, parse_folder                              |
 | `src/writer.py`             | write_xlsx (formatação rica via openpyxl)                    |

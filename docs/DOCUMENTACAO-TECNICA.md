@@ -142,9 +142,13 @@ Formatação por categoria de coluna (conjuntos em `writer.py`):
 
 Coloração condicional da coluna `RATEIO`: verde `DDEEA5` para "SIM", vermelho `FF3B3B` para "NÃO". Autofit otimizado em `_apply_layout`: larguras fixas para datas e percentuais, cálculo matemático de largura monetária (`_money_len`), varredura de dicts em memória ignorando `MISSING`, cap em `MAX_COL_WIDTH = 60`.
 
-### 3.5. `config.py`
+### 3.5. `config/` (package)
 
-`MISSING = "-----------------------"`; `NFE_COLUMNS` (106 colunas, ordem espelha os offsets 0..105 do VBA); `COLUMN_LABELS` (chave técnica → label PT-BR do header); 11 lookup tables (`MOD_LOOKUP`, `FIN_NFE_LOOKUP`, `CRT_LOOKUP`, `CST_IPI_LOOKUP`, `CST_PIS_LOOKUP`, `CST_COFINS_LOOKUP`, `MOD_FRETE_LOOKUP`, `TP_AMB_LOOKUP`, `TP_VIA_TRANSP_LOOKUP`, `TP_INTERMEDIO_LOOKUP`, `TP_EMIS_LOOKUP`); helper `lookup(table, value, default=None)`.
+Constantes divididas em módulos por tipo de documento, permitindo que cada parser cresça isoladamente sem estourar o limite de 500 linhas por arquivo.
+
+- **`config/common.py`** — símbolos compartilhados por qualquer tipo de documento: `MISSING = "-----------------------"` (default para tag XML ausente) e helper `lookup(table, value, default=None)`.
+- **`config/nfe.py`** — específicos da NFe: `NFE_COLUMNS` (106 colunas, ordem espelha os offsets 0..105 do VBA); `NFE_LABELS` (chave técnica → label PT-BR do header); 11 lookup tables (`MOD_LOOKUP`, `FIN_NFE_LOOKUP`, `CRT_LOOKUP`, `CST_IPI_LOOKUP`, `CST_PIS_LOOKUP`, `CST_COFINS_LOOKUP`, `MOD_FRETE_LOOKUP`, `TP_AMB_LOOKUP`, `TP_VIA_TRANSP_LOOKUP`, `TP_INTERMEDIO_LOOKUP`, `TP_EMIS_LOOKUP`).
+- **Futuros:** `config/cte.py`, `config/di.py`, `config/reinf_pj.py`, `config/reinf_pf.py`, `config/cte_comp.py` — mesmo padrão.
 
 ---
 
@@ -246,7 +250,7 @@ Princípio **falha local, sucesso global**: XML problemático é pulado, logado 
 
 1. Adicionar entrada em `PARSERS` (`main.py`).
 2. Criar `src/parsers/<tipo>_parser.py` com `parse_folder` e `parse_single_file`.
-3. Adicionar colunas, labels e lookups em `config.py`; namespace em `xml_utils.py` se necessário.
+3. Adicionar colunas, labels e lookups em `config/<tipo>.py` (novo módulo do package); namespace em `xml_utils.py` se necessário.
 4. Fixtures sintéticas + testes (`tests/test_<tipo>_parser.py`), TDD.
 5. Ajustar `writer.py` (novos conjuntos de formatação, se houver).
 6. Atualizar o botão VBA correspondente.

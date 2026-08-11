@@ -9,13 +9,6 @@ Centraliza:
 """
 
 # ─────────────────────────────────────────────────────────────────────
-# Default value for missing XML tags
-# Valor padrão para tags XML ausentes
-# ─────────────────────────────────────────────────────────────────────
-MISSING = "-----------------------"
-
-
-# ─────────────────────────────────────────────────────────────────────
 # NFE columns — order matches VBA legado offsets 0..105
 # Colunas NFE — ordem corresponde aos offsets 0..105 do VBA legado
 # ─────────────────────────────────────────────────────────────────────
@@ -281,7 +274,7 @@ TP_EMIS_LOOKUP: dict[str, str] = {
 # EXATAMENTE como estão (incluindo typos como "Destinatério", espaços
 # extras, e "vCredpress") para manter paridade visual com o sistema atual.
 # ─────────────────────────────────────────────────────────────────────
-COLUMN_LABELS: dict[str, str] = {
+NFE_LABELS: dict[str, str] = {
     "nNF": "Número da NF",
     "dhEmi": "Data de Emissão",
     "dhRecbto": "Data de Recebimento",
@@ -389,31 +382,5 @@ COLUMN_LABELS: dict[str, str] = {
     "infAdFisco": "Informações Adicionais de Interesse do Fisco da NF-e",
     "infCpl": "Informações Complementares de Interesse do Contribuinte. ",  # espaço extra herdado
 }
-assert len(COLUMN_LABELS) == 106, f"COLUMN_LABELS deve ter 106 itens, tem {len(COLUMN_LABELS)}"
-assert set(COLUMN_LABELS.keys()) == set(NFE_COLUMNS), "COLUMN_LABELS não cobre todas as NFE_COLUMNS"
-
-
-# ─────────────────────────────────────────────────────────────────────
-# Helper / Auxiliar
-# ─────────────────────────────────────────────────────────────────────
-def lookup(table: dict[str, str], value: str, default: str | None = None) -> str:
-    """Retorna o valor mapeado em `table`. Comportamento configurável quando não mapeado.
-    Returns mapped value from `table`. Configurable behavior when unmapped.
-
-    Args:
-        table: dicionário de mapeamento código → descrição
-        value: código a procurar
-        default: o que retornar se não mapeado.
-            - `None` (padrão) → retorna o próprio `value` cru (VBA com `Else` final)
-            - `""` ou outra string → retorna a string fornecida (VBA sem `Else` final;
-              "bug-by-design" do legado em campos como mod, finNFe, modFrete, etc.)
-
-    Preserva paridade exata com o VBA legado por campo.
-    Preserves exact parity with legacy VBA per field.
-    """
-    if value is None:
-        return default if default is not None else ""
-    s = str(value)
-    if default is None:
-        return table.get(s, s)
-    return table.get(s, default)
+assert len(NFE_LABELS) == 106, f"NFE_LABELS deve ter 106 itens, tem {len(NFE_LABELS)}"
+assert set(NFE_LABELS.keys()) == set(NFE_COLUMNS), "NFE_LABELS não cobre todas as NFE_COLUMNS"

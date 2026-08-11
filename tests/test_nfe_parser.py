@@ -9,7 +9,8 @@ from pathlib import Path
 
 import pytest
 
-from src.config import MISSING, NFE_COLUMNS
+from src.config.common import MISSING
+from src.config.nfe import NFE_COLUMNS
 from src.parsers.nfe_parser import parse_folder, parse_single_file
 
 FIXTURES = Path(__file__).parent / "fixtures"
