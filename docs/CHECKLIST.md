@@ -193,7 +193,7 @@ Cada módulo segue o tri-passo TDD → Implementação → Refatoração + Segur
 #### E2 — Implementação
 - [ ] `src/parsers/cte_parser.py` — `parse_single_file` + `parse_folder`
 - [ ] Namespace do CT-e (`CTE_NS_BYTES`) em `xml_utils.py`
-- [ ] Colunas (32), labels e lookups do CT-e em `config.py`
+- [ ] Colunas (32), labels e lookups do CT-e em `src/config/cte.py`
 - [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
 - [ ] Registro do parser em `PARSERS` (`main.py`)
 - [ ] Habilitar botão "Importar CTE" no VBA
@@ -219,7 +219,7 @@ Encoding detection (ISO-8859-1 byte-a-byte), stripping de control chars, 106 col
 #### E5 — Implementação
 - [ ] `src/parsers/di_parser.py` — `parse_single_file` + `parse_folder`
 - [ ] Encoding detection + stripping de control chars em `xml_utils.py`
-- [ ] Colunas (106), labels e lookups da DI em `config.py`
+- [ ] Colunas (106), labels e lookups da DI em `src/config/di.py`
 - [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
 - [ ] Registro do parser em `PARSERS` (`main.py`)
 - [ ] Habilitar botão "Importar DI" no VBA
@@ -244,7 +244,7 @@ Namespace dinâmico (descoberto em runtime via `NamespaceURI`), ~80 campos.
 #### E8 — Implementação
 - [ ] `src/parsers/reinf_pj_parser.py` — `parse_single_file` + `parse_folder`
 - [ ] Suporte a namespace dinâmico em `load_xml`/`xml_utils.py` (descoberta em runtime)
-- [ ] Colunas, labels e lookups do R-4020 em `config.py`
+- [ ] Colunas, labels e lookups do R-4020 em `src/config/reinf_pj.py`
 - [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
 - [ ] Registro do parser em `PARSERS` (`main.py`)
 - [ ] Habilitar botão "Importar REINF PJ" no VBA
@@ -268,7 +268,7 @@ Namespace fixo (`v2_01_02`), 135 campos. Contém CPF → revisão LGPD adicional
 
 #### E11 — Implementação
 - [ ] `src/parsers/reinf_pf_parser.py` — `parse_single_file` + `parse_folder`
-- [ ] Colunas (135), labels e lookups do R-4010 em `config.py`
+- [ ] Colunas (135), labels e lookups do R-4010 em `src/config/reinf_pf.py`
 - [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
 - [ ] Registro do parser em `PARSERS` (`main.py`)
 - [ ] Habilitar botão "Importar REINF PF" no VBA
@@ -293,7 +293,7 @@ Depende do CTE (módulo 1); cross-reference (chave do CT-e original) via lookup 
 #### E14 — Implementação
 - [ ] `src/parsers/cte_comp_parser.py` — `parse_single_file` + `parse_folder`
 - [ ] Lookup de cross-reference (chave do CT-e original) em Python
-- [ ] Colunas, labels e lookups do CT-e Complementar em `config.py`
+- [ ] Colunas, labels e lookups do CT-e Complementar em `src/config/cte_comp.py`
 - [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
 - [ ] Registro do parser em `PARSERS` (`main.py`)
 - [ ] Habilitar botão "Importar CTE Comp." no VBA

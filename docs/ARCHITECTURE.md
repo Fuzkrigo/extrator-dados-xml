@@ -33,26 +33,30 @@ graph TB
 
 ## 2. Componentes internos
 
-Módulos do `.exe` e suas dependências. `main.py` orquestra; `config.py` e `xml_utils.py` são a base compartilhada por qualquer parser futuro.
+Módulos do `.exe` e suas dependências. `main.py` orquestra; `config/common.py` e `xml_utils.py` são a base compartilhada por qualquer parser futuro; cada tipo de documento tem seu próprio módulo em `config/`.
 
 ```mermaid
 graph LR
     Main[main.py<br/>CLI, logging, dispatch, JSON]
-    Config[config.py<br/>colunas, lookups, MISSING, labels]
+    Common[config/common.py<br/>MISSING, helper lookup]
+    Nfe[config/nfe.py<br/>NFE_COLUMNS, NFE_LABELS,<br/>11 lookups da NFe]
     XmlUtils[xml_utils.py<br/>load_xml, safe_text/float/aliquota,<br/>lookup_text, formatadores, parser hardened]
     NfeParser[parsers/nfe_parser.py<br/>parse_folder, parse_single_file]
     Writer[writer.py<br/>write_xlsx, formatacao openpyxl]
 
     Main --> NfeParser
     Main --> Writer
-    Main --> Config
+    Main --> Nfe
     NfeParser --> XmlUtils
-    NfeParser --> Config
-    Writer --> Config
-    XmlUtils --> Config
+    NfeParser --> Common
+    NfeParser --> Nfe
+    Writer --> Common
+    Writer --> Nfe
+    XmlUtils --> Common
 
-    Futuros[parsers futuros<br/>cte, cte_comp, di, reinf_pf, reinf_pj]
+    Futuros[config futuros<br/>cte, cte_comp, di, reinf_pf, reinf_pj]
     Main -.dispatch preparado.-> Futuros
+    Futuros -.reusam.-> Common
     Futuros -.reusam.-> XmlUtils
     Futuros -.reusam.-> Writer
 ```

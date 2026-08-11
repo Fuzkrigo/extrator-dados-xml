@@ -23,7 +23,7 @@ import sys
 import time
 from pathlib import Path
 
-from src.config import NFE_COLUMNS
+from src.config.nfe import NFE_COLUMNS
 from src.parsers.nfe_parser import parse_folder as parse_nfe_folder
 from src.writer import write_xlsx
 

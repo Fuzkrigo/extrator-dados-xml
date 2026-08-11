@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from src.config import MISSING
+from src.config.common import MISSING
 from src.utils.xml_utils import (
     NFE_NS_BYTES,
     cst_icms,

@@ -18,7 +18,8 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from src.config import COLUMN_LABELS, MISSING
+from src.config.common import MISSING
+from src.config.nfe import NFE_LABELS
 
 log = logging.getLogger(__name__)
 
@@ -188,8 +189,8 @@ def _write_headers(ws, columns: list[str]) -> None:
     """Escreve os headers na linha 2 (labels PT-BR pareados com o VBA legado).
     Writes headers on row 2 (PT-BR labels paired with legacy VBA output).
 
-    Usa `COLUMN_LABELS` para traduzir chaves técnicas (ex: 'nNF' → 'Número da NF').
-    Uses `COLUMN_LABELS` to translate technical keys (e.g. 'nNF' → 'Número da NF').
+    Usa `NFE_LABELS` para traduzir chaves técnicas (ex: 'nNF' → 'Número da NF').
+    Uses `NFE_LABELS` to translate technical keys (e.g. 'nNF' → 'Número da NF').
     """
     header_font = Font(name="Calibri", size=14, bold=True, color=HEADER_FONT)
     header_fill = PatternFill(
@@ -200,7 +201,7 @@ def _write_headers(ws, columns: list[str]) -> None:
     ws.row_dimensions[2].height = 35
 
     for col_idx, col_name in enumerate(columns, start=1):
-        label = COLUMN_LABELS.get(col_name, col_name)
+        label = NFE_LABELS.get(col_name, col_name)
         cell = ws.cell(row=2, column=col_idx, value=label)
         cell.font = header_font
         cell.fill = header_fill
@@ -296,7 +297,7 @@ def _apply_layout(ws, columns: list[str], rows: list[dict]) -> None:
         else:
             # Caminho geral: maior entre label PT-BR e dados.
             # General path: max between PT-BR label and data.
-            max_len = len(COLUMN_LABELS.get(col_name, col_name))
+            max_len = len(NFE_LABELS.get(col_name, col_name))
             is_money = col_name in MONETARY_COLUMNS
             for row_dict in rows:  # ← itera dict diretamente
                 v = row_dict.get(col_name)

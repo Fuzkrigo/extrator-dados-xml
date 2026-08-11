@@ -7,7 +7,7 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
-from src.config import COLUMN_LABELS, NFE_COLUMNS
+from src.config.nfe import NFE_COLUMNS, NFE_LABELS
 from src.writer import write_xlsx
 
 
@@ -59,7 +59,7 @@ def test_write_xlsx_headers_em_pt_br(tmp_path: Path):
     # Headers ficam na linha 2 (linha 1 reservada para banner/título)
     # Headers go on row 2 (row 1 reserved for banner/title)
     headers = [ws.cell(row=2, column=i + 1).value for i in range(len(NFE_COLUMNS))]
-    expected = [COLUMN_LABELS[col] for col in NFE_COLUMNS]
+    expected = [NFE_LABELS[col] for col in NFE_COLUMNS]
     assert headers == expected
     # Sanity: alguns labels críticos devem estar lá
     # Sanity: a few critical labels must be present

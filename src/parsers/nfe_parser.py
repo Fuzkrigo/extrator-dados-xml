@@ -20,13 +20,13 @@ from pathlib import Path
 
 from lxml import etree
 
-from src.config import (
+from src.config.common import MISSING
+from src.config.nfe import (
     CRT_LOOKUP,
     CST_COFINS_LOOKUP,
     CST_IPI_LOOKUP,
     CST_PIS_LOOKUP,
     FIN_NFE_LOOKUP,
-    MISSING,
     MOD_FRETE_LOOKUP,
     MOD_LOOKUP,
     NFE_COLUMNS,

@@ -18,7 +18,7 @@ from typing import Callable
 
 from lxml import etree
 
-from src.config import MISSING, lookup
+from src.config.common import MISSING, lookup
 
 log = logging.getLogger(__name__)
 
