@@ -166,7 +166,7 @@ erDiagram
 
 Notas sobre o contrato de dados:
 
-- Tags ausentes retornam a constante `MISSING` (`"-----------------------"`) — nunca `None` ou célula vazia silenciosa.
+- Tags ausentes retornam a constante `MISSING` (25 hifens: `"-------------------------"`) — nunca `None` ou célula vazia silenciosa.
 - Campos monetários ausentes podem retornar `MISSING` (string) em vez de `0.0`, quando o VBA legado usava `ValidarTag` (comportamento preservado por `safe_float_or_missing`).
 - 14 colunas divergem intencionalmente do baseline VBA (7 percentuais com valor cru + 7 lookups com `vba_default=MISSING`). Detalhe em `DOCUMENTACAO-TECNICA.md` e no `CLAUDE.md` do projeto.
 

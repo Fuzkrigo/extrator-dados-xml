@@ -115,7 +115,7 @@ Definidas como `set`s em `src/writer.py`. Para adicionar/remover colunas, edite 
 
 ### 3.1. Defaults
 
-- `MISSING = "-----------------------"` (constante em `src/config/common.py`) — string usada quando tag XML opcional está ausente. Preserva semântica do VBA legado (`ValidarTag` retornava esse valor). Fica em `common` porque é compartilhada por qualquer tipo de documento.
+- `MISSING = "-------------------------"` (25 hifens, constante em `src/config/common.py`) — string usada quando tag XML opcional está ausente. Fica em `common` porque é compartilhada por qualquer tipo de documento. Divergência intencional do VBA legado (que usava 23 hifens no `ValidarTag`) — decisão consciente para padronizar placeholders do projeto em múltiplos de 5. Consequência: quebra paridade byte-a-byte com o baseline VBA nas células com tag ausente.
 
 ### 3.2. Naming de testes
 
