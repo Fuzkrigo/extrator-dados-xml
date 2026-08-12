@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cteProc xmlns="http://www.portalfiscal.inf.br/cte" versao="4.00">
+    <CTe xmlns="http://www.portalfiscal.inf.br/cte">
+        <infCte Id="CTe35240300000000000300570010000000031000000036" versao="4.00">
+            <ide>
+                <cUF>35</cUF>
+                <cCT>00000003</cCT>
+                <mod>57</mod>
+                <serie>1</serie>
+                <nCT>3</nCT>
+                <dhEmi>2024-03-10T09:00:00-03:00</dhEmi>
+                <tpAmb>2</tpAmb>
+                <modal>01</modal>
+                <tpServ>0</tpServ>
+                <toma3>
+                    <toma>2</toma>
+                </toma3>
+            </ide>
+            <emit>
+                <CNPJ>12345678000195</CNPJ>
+                <xNome>TRANSPORTADORA MINIMA</xNome>
+            </emit>
+            <vPrest>
+                <vTPrest>500.00</vTPrest>
+            </vPrest>
+            <imp>
+                <ICMS>
+                    <ICMS00>
+                        <CST>00</CST>
+                        <vBC>500.00</vBC>
+                        <pICMS>12.00</pICMS>
+                        <vICMS>60.00</vICMS>
+                    </ICMS00>
+                </ICMS>
+            </imp>
+        </infCte>
+    </CTe>
+    <protCTe versao="4.00">
+        <infProt>
+            <tpAmb>2</tpAmb>
+            <chCTe>35240300000000000300570010000000031000000036</chCTe>
+            <dhRecbto>2024-03-10T09:05:00-03:00</dhRecbto>
+            <cStat>100</cStat>
+        </infProt>
+    </protCTe>
+</cteProc>

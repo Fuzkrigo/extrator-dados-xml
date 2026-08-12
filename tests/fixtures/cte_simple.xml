@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cteProc xmlns="http://www.portalfiscal.inf.br/cte" versao="4.00">
+    <CTe xmlns="http://www.portalfiscal.inf.br/cte">
+        <infCte Id="CTe35240100000000000100570010000000011000000012" versao="4.00">
+            <ide>
+                <cUF>35</cUF>
+                <cCT>00000001</cCT>
+                <CFOP>5353</CFOP>
+                <natOp>Prestacao de servico de transporte</natOp>
+                <mod>57</mod>
+                <serie>1</serie>
+                <nCT>1</nCT>
+                <dhEmi>2024-01-15T10:00:00-03:00</dhEmi>
+                <tpImp>1</tpImp>
+                <tpEmis>1</tpEmis>
+                <cDV>2</cDV>
+                <tpAmb>2</tpAmb>
+                <tpCTe>0</tpCTe>
+                <procEmi>0</procEmi>
+                <verProc>1.0</verProc>
+                <cMunEnv>3550308</cMunEnv>
+                <xMunEnv>SAO PAULO</xMunEnv>
+                <UFEnv>SP</UFEnv>
+                <modal>01</modal>
+                <tpServ>0</tpServ>
+                <cMunIni>3550308</cMunIni>
+                <xMunIni>SAO PAULO</xMunIni>
+                <UFIni>SP</UFIni>
+                <cMunFim>3550308</cMunFim>
+                <xMunFim>SAO PAULO</xMunFim>
+                <UFFim>SP</UFFim>
+                <retira>1</retira>
+                <toma3>
+                    <toma>0</toma>
+                </toma3>
+            </ide>
+            <emit>
+                <CNPJ>12345678000195</CNPJ>
+                <IE>123456789</IE>
+                <xNome>TRANSPORTADORA FICTICIA LTDA</xNome>
+                <enderEmit>
+                    <xLgr>Rua Ficticia</xLgr>
+                    <nro>100</nro>
+                    <xBairro>Centro</xBairro>
+                    <cMun>3550308</cMun>
+                    <xMun>SAO PAULO</xMun>
+                    <CEP>01000000</CEP>
+                    <UF>SP</UF>
+                </enderEmit>
+            </emit>
+            <rem>
+                <CNPJ>98765432000112</CNPJ>
+                <IE>987654321</IE>
+                <xNome>Remetente Ficticio LTDA</xNome>
+                <enderReme>
+                    <xLgr>Rua do Remetente</xLgr>
+                    <nro>200</nro>
+                    <xBairro>Bairro Um</xBairro>
+                    <cMun>3550308</cMun>
+                    <xMun>SAO PAULO</xMun>
+                    <CEP>02000000</CEP>
+                    <UF>SP</UF>
+                </enderReme>
+            </rem>
+            <dest>
+                <CNPJ>11223344000155</CNPJ>
+                <IE>112233445</IE>
+                <xNome>Destinatario Ficticio LTDA</xNome>
+                <enderDest>
+                    <xLgr>Rua do Destinatario</xLgr>
+                    <nro>300</nro>
+                    <xBairro>Bairro Dois</xBairro>
+                    <cMun>3550308</cMun>
+                    <xMun>SAO PAULO</xMun>
+                    <CEP>03000000</CEP>
+                    <UF>SP</UF>
+                </enderDest>
+            </dest>
+            <vPrest>
+                <vTPrest>1500.00</vTPrest>
+                <vRec>1500.00</vRec>
+            </vPrest>
+            <imp>
+                <ICMS>
+                    <ICMS00>
+                        <CST>00</CST>
+                        <vBC>1500.00</vBC>
+                        <pICMS>12.00</pICMS>
+                        <vICMS>180.00</vICMS>
+                    </ICMS00>
+                </ICMS>
+            </imp>
+            <infCTeNorm>
+                <infCarga>
+                    <vCarga>15000.00</vCarga>
+                    <proPred>Diversos</proPred>
+                </infCarga>
+                <infModal versaoModal="4.00">
+                    <rodo>
+                        <RNTRC>00000001</RNTRC>
+                    </rodo>
+                </infModal>
+            </infCTeNorm>
+        </infCte>
+    </CTe>
+    <protCTe versao="4.00">
+        <infProt>
+            <tpAmb>2</tpAmb>
+            <verAplic>SP_CTE_4.00</verAplic>
+            <chCTe>35240100000000000100570010000000011000000012</chCTe>
+            <dhRecbto>2024-01-15T10:05:00-03:00</dhRecbto>
+            <nProt>135240000000001</nProt>
+            <digVal>fictitiousDigVal000000000000</digVal>
+            <cStat>100</cStat>
+            <xMotivo>Autorizado o uso do CT-e</xMotivo>
+        </infProt>
+    </protCTe>
+</cteProc>
