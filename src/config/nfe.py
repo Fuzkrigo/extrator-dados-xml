@@ -1,11 +1,13 @@
-"""Constantes e tabelas de lookup do projeto.
-Project constants and lookup tables.
+"""Constantes e tabelas de lookup específicas da NFe.
+NFe-specific constants and lookup tables.
 
-Centraliza:
-- Default para tags XML ausentes (MISSING)
-- Lista ordenada das 106 colunas NFE (NFE_COLUMNS)
+Contém:
+- Lista ordenada das 106 colunas do output NFE (NFE_COLUMNS)
+- Mapeamento chave técnica → label PT-BR do header do xlsx (NFE_LABELS)
 - 11 lookup tables de códigos fiscais (CST PIS/COFINS/IPI, modalidades, etc)
-- Helper `lookup()` que aplica fallback ao valor cru se código não-mapeado.
+
+Símbolos compartilhados por todos os tipos de documento (MISSING, helper
+`lookup()`) estão em `src.config.common`.
 """
 
 # ─────────────────────────────────────────────────────────────────────
