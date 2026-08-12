@@ -146,7 +146,7 @@ Coloração condicional da coluna `RATEIO`: verde `DDEEA5` para "SIM", vermelho 
 
 Constantes divididas em módulos por tipo de documento, permitindo que cada parser cresça isoladamente sem estourar o limite de 500 linhas por arquivo.
 
-- **`config/common.py`** — símbolos compartilhados por qualquer tipo de documento: `MISSING = "-----------------------"` (default para tag XML ausente) e helper `lookup(table, value, default=None)`.
+- **`config/common.py`** — símbolos compartilhados por qualquer tipo de documento: `MISSING = "-------------------------"` (25 hifens, default para tag XML ausente) e helper `lookup(table, value, default=None)`.
 - **`config/nfe.py`** — específicos da NFe: `NFE_COLUMNS` (106 colunas, ordem espelha os offsets 0..105 do VBA); `NFE_LABELS` (chave técnica → label PT-BR do header); 11 lookup tables (`MOD_LOOKUP`, `FIN_NFE_LOOKUP`, `CRT_LOOKUP`, `CST_IPI_LOOKUP`, `CST_PIS_LOOKUP`, `CST_COFINS_LOOKUP`, `MOD_FRETE_LOOKUP`, `TP_AMB_LOOKUP`, `TP_VIA_TRANSP_LOOKUP`, `TP_INTERMEDIO_LOOKUP`, `TP_EMIS_LOOKUP`).
 - **Futuros:** `config/cte.py`, `config/di.py`, `config/reinf_pj.py`, `config/reinf_pf.py`, `config/cte_comp.py` — mesmo padrão.
 
