@@ -132,7 +132,7 @@ CTE_LABELS: dict[str, str] = {
     "vBC": "Base de Cálculo do ICMS",
     "pICMS": "Alíquota do ICMS",
     "vICMS": "Valor do ICMS",
-    "chNFe_ref": "Chave da NFe Referenciada",
+    "chNFe_ref": "Chave da NF-e Referenciada",
     "chCTe_sufixo": "ID do CT-e (Direita 20)",
     "vBCUFFim": "Base de Cálculo do ICMS UF Destino",
     "pFCPUFFim": "Alíquota do Fundo de Combate à Pobreza UF Destino",

@@ -3,12 +3,14 @@ Tests for `src.writer` module.
 
 Cobre: write_xlsx (criação, headers, contagem, RATEIO coloring).
 """
+from src.config.cte import CTE_COLUMNS, CTE_LABELS
+from src.config.nfe import NFE_COLUMNS, NFE_LABELS
 from pathlib import Path
 
 from openpyxl import load_workbook
 
 from src.config.nfe import NFE_COLUMNS, NFE_LABELS
-from src.writer import write_xlsx
+from src.writer import ACCOUNTING_FORMAT, PERCENT_FORMAT, write_xlsx
 
 
 # ───────── Helpers ─────────
@@ -19,6 +21,16 @@ def _make_row(nNF: str, rateio: str = "NÃO", **overrides) -> dict:
     row = {col: "" for col in NFE_COLUMNS}
     row["nNF"] = nNF
     row["RATEIO"] = rateio
+    row.update(overrides)
+    return row
+
+
+def _make_cte_row(nCT: str, **overrides) -> dict:
+    """Cria uma linha sintetica com todas as 32 colunas do CT-e.
+    Creates a synthetic row with all 32 CT-e columns.
+    """
+    row = {col: "" for col in CTE_COLUMNS}
+    row["nCT"] = nCT
     row.update(overrides)
     return row
 
@@ -127,3 +139,45 @@ def test_write_xlsx_autofilter_ativo(tmp_path: Path):
     wb = load_workbook(output)
     ws = wb.active
     assert ws.auto_filter.ref is not None
+
+
+#--------- CT-e Labels e Formatação ---------
+def test_write_xlsx_cte_headers_usam_cte_labels(tmp_path: Path):
+    output = tmp_path / "cte_test.xlsx"
+    write_xlsx([_make_cte_row("1")], output, CTE_COLUMNS, doc_type="cte")
+    wb = load_workbook(output)
+    ws = wb.active
+
+    headers = [ws.cell(row=2, column=i + 1).value for i in range(len(CTE_COLUMNS))]
+    expected = [CTE_LABELS[col] for col in CTE_COLUMNS]
+    assert headers == expected
+    assert "Número do CT-e" in headers
+    assert "Chave da NF-e Referenciada" in headers
+
+
+def test_write_xlsx_cte_colunas_monetarias_formatadas(tmp_path: Path):
+    """Valores monetários do CT-e recebem formato contábil BR. """
+    output = tmp_path / "cte.xlsx"
+    row = _make_cte_row(
+        "1", vTPrest = 1500.0, vBC=1500.0, vICMS=180.0, vBCUFFim=2500.0, vFCPUFFim=50.0
+    )
+    write_xlsx([row], output, CTE_COLUMNS, doc_type="cte")
+    wb = load_workbook(output)
+    ws = wb.active
+
+    for col in ("vTPrest", "vBC", "vICMS", "vBCUFFim", "vFCPUFFim"):
+        idx = CTE_COLUMNS.index(col) + 1
+        assert ws.cell(row=3, column=idx).number_format == ACCOUNTING_FORMAT, col
+
+
+def test_write_xlsx_cte_colunas_percentuais_formatadas(tmp_path: Path):
+    """Aliquotas do CT-e recebem o formato com sufixo '%' lietral. """
+    output = tmp_path / "cte.xlsx"
+    row = _make_cte_row("1", pICMS=12.0, pFCPUFFim=2.0)
+    write_xlsx([row], output, CTE_COLUMNS, doc_type="cte")
+    wb = load_workbook(output)
+    ws = wb.active
+
+    for col in ("pICMS", "pFCPUFFim"):
+        idx = CTE_COLUMNS.index(col) + 1
+        assert ws.cell(row=3, column=idx).number_format == PERCENT_FORMAT, col
