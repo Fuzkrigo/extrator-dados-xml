@@ -109,6 +109,33 @@ Definidas como `set`s em `src/writer.py`. Para adicionar/remover colunas, edite 
 
 **Proibido `except: pass`.** Toda exceção capturada vai para `logging.exception()` com stack completo.
 
+### 2.8. CT-e — regras específicas
+
+Colunas em `src/config/cte.py` constante `CTE_COLUMNS` (32 itens, espelhando os offsets 0..31 do VBA `RelatórioCT.bas`). Labels em `CTE_LABELS`.
+
+**Tags críticas (Fail Fast — parser pula o arquivo se ausentes):** `infCte` (nó raiz do documento).
+
+**Bifurcação por NFe referenciada.** Diferente da NFe (onde cada `<det>` vira uma linha), no CT-e a unidade de iteração é `<infNFe>` dentro de `<infCTeNorm><infDoc>`:
+- N blocos `<infNFe>` → N linhas, idênticas em 31 campos, variando só `chNFe_ref`
+- Zero blocos `<infNFe>` → **1 linha** com `chNFe_ref = MISSING`
+
+O caso "zero" é legítimo (transporte sem nota referenciada) e o VBA legado também emitia linha, com string de hifens hardcoded no offset 27.
+
+**Lookups (3):** `MODAL_LOOKUP`, `TPSERV_LOOKUP`, `TOMA_LOOKUP`. Todos usam `vba_default=None` (valor cru quando não-mapeado) — paridade com os `Else` finais do VBA. Tag ausente devolve `MISSING` automaticamente, via `safe_text` interno do `lookup_text`.
+
+#### Divergências intencionais vs VBA legado
+
+| Campo | VBA | Python | Motivo |
+|---|---|---|---|
+| `toma` | `"Remetente"` (sem prefixo) | `"0 - Remetente"` | Consistência com `MODAL_LOOKUP`/`TPSERV_LOOKUP` |
+| `toma` código `4` | cai no `Else` (valor cru) | `"4 - Outros"` | Código previsto em schema, ausente do VBA |
+| `vBCUFFim`, `pFCPUFFim`, `vFCPUFFim` | `0` (via `ValidarValores`) | `MISSING` (via `safe_float_or_missing`) | `ICMSUFFim` só existe em CT-e interestadual; `R$ 0,00` seria indistinguível de base realmente zero. Mesmo raciocínio dos 7 lookups da NFe (§ 2.5.1) |
+| `pICMS` | dividido por 100 (`ValidarAliquota`) | valor cru (`safe_aliquota`) | Extensão ao CT-e da decisão já tomada na NFe (§ 2.5) |
+
+Consequência: essas colunas não batem hash MD5 com o baseline VBA. Divergências cosméticas ou analiticamente superiores, aceitas conscientemente.
+
+**Campos sem tradução:** `CST` do ICMS sai cru (`safe_text`) — o VBA usava `ValidarTag` sem tabela de lookup.
+
 ---
 
 ## 3. Convenções específicas do projeto
@@ -144,8 +171,10 @@ Pastas com `<50` arquivos rodam **sequencial** (overhead de spawn de processos n
 | --------------------------- | ------------------------------------------------------------ |
 | `src/config/common.py`      | MISSING, helper `lookup()` — compartilhados por todos os tipos |
 | `src/config/nfe.py`         | NFE_COLUMNS (106), NFE_LABELS, 11 lookup tables da NFe       |
+| `src/config/cte.py`         | CTE_COLUMNS (32), CTE_LABELS, 3 lookup tables do CT-e        |
 | `src/utils/xml_utils.py`    | safe_text, safe_float, safe_aliquota, cst_icms, load_nfe_xml |
 | `src/parsers/nfe_parser.py` | parse_single_file, parse_folder                              |
+| `src/parsers/cte_parser.py` | parse_single_file (bifurcação por infNFe), parse_folder      |
 | `src/writer.py`             | write_xlsx (formatação rica via openpyxl)                    |
 | `src/main.py`               | argparse + logging condicional + dispatch + JSON             |
 | `tests/fixtures/`           | XMLs sintéticos                                              |
