@@ -19,9 +19,19 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 from src.config.common import MISSING
+from src.config.cte import CTE_LABELS
 from src.config.nfe import NFE_LABELS
 
 log = logging.getLogger(__name__)
+
+#Labels PT-BR do header, por tipo de documento. Fallback vazio faz o writer
+#cair na chave técnica em vez de quebrar - falha visivel, não silenciosa.
+#PT-BR header labels, per document type. Empty fallback makes the writer fall
+#back to the technical key instead of breaking - visible failure, not silent.
+LABELS_BY_DOC_TYPE = {
+    "nfe": NFE_LABELS,
+    "cte": CTE_LABELS
+}
 
 # Cores RATEIO — preservam comportamento do VBA legado.
 # RATEIO colors — preserve legacy VBA behavior.
@@ -87,6 +97,10 @@ MONETARY_COLUMNS = {
     "IBSCBSTot_vCBS",
     "IBSCBSTot_vCredPresCBS",
     "IBSCBSTot_vCredPresCondSusCBS",
+    "vTPrest",
+    "vBC",
+    "vBCUFFim",
+    "vFCPUFFim",
 }
 
 # Colunas que devem ser formatadas como porcentagem no Excel.
@@ -99,6 +113,7 @@ PERCENT_COLUMNS = {
     "IBSCBS_pCBS",
     "IBSCBS_pIBSUF",
     "IBSCBS_pIBSMun",
+    "pFCPUFFim",
 }
 
 # Strings de formato Excel.
@@ -128,7 +143,8 @@ def write_xlsx(
         rows: lista de dicts, uma linha cada (chaves devem cobrir `columns`)
         output_path: caminho do arquivo de saída
         columns: lista ordenada de nomes de coluna a escrever
-        doc_type: "nfe" ativa coloração condicional da coluna RATEIO
+        doc_type: seleciona os labels PT-BR do header ("nfe" | "cte") e ativa
+                  a coloração condicional da coluna RATEIO (só "nfe")
 
     Returns:
         Número de linhas de dados escritas (excluindo headers).
@@ -140,14 +156,18 @@ def write_xlsx(
     ws = wb.active
     ws.title = doc_type.upper()
 
+    labels = LABELS_BY_DOC_TYPE.get(doc_type, {})
+
     _write_banner(ws, columns)
-    _write_headers(ws, columns)
+    _write_headers(ws, columns, labels)
     _write_data(ws, rows, columns)
 
     if doc_type == "nfe" and "RATEIO" in columns:
         _apply_rateio_coloring(ws, rows, columns)
 
-    _apply_layout(ws, columns, rows)
+    _apply_layout(ws, columns, rows, labels)
+
+
 
     wb.save(output_path)
     log.info("Arquivo gerado: %s (%d linhas)", output_path, len(rows))
@@ -185,12 +205,13 @@ def _write_banner(ws, columns: list[str]) -> None:
         log.warning("Logo não encontrada em %s — relatório gerado sem logo", LOGO_PATH)
 
 
-def _write_headers(ws, columns: list[str]) -> None:
+def _write_headers(ws, columns: list[str], labels: dict[str, str]) -> None:
     """Escreve os headers na linha 2 (labels PT-BR pareados com o VBA legado).
     Writes headers on row 2 (PT-BR labels paired with legacy VBA output).
 
-    Usa `NFE_LABELS` para traduzir chaves técnicas (ex: 'nNF' → 'Número da NF').
-    Uses `NFE_LABELS` to translate technical keys (e.g. 'nNF' → 'Número da NF').
+    `labels` traduz chaves técnicas (ex: 'nNF' → 'Número da NF'); chave sem
+    tradução cai no próprio nome técnico.
+    `labels` translates technical keys; untranslated keys fall back to the key.
     """
     header_font = Font(name="Calibri", size=14, bold=True, color=HEADER_FONT)
     header_fill = PatternFill(
@@ -201,7 +222,7 @@ def _write_headers(ws, columns: list[str]) -> None:
     ws.row_dimensions[2].height = 35
 
     for col_idx, col_name in enumerate(columns, start=1):
-        label = NFE_LABELS.get(col_name, col_name)
+        label = labels.get(col_name, col_name)
         cell = ws.cell(row=2, column=col_idx, value=label)
         cell.font = header_font
         cell.fill = header_fill
@@ -258,7 +279,7 @@ def _apply_rateio_coloring(ws, rows: list[dict], columns: list[str]) -> None:
             cell.fill = fill_nao
 
 
-def _apply_layout(ws, columns: list[str], rows: list[dict]) -> None:
+def _apply_layout(ws, columns: list[str], rows: list[dict], labels: dict[str, str]) -> None:
     """Aplica AutoFilter, freeze panes, altura de linhas e largura aproximada.
     Applies AutoFilter, freeze panes, row height and approximate column width."""
     num_rows = len(rows)
@@ -297,7 +318,7 @@ def _apply_layout(ws, columns: list[str], rows: list[dict]) -> None:
         else:
             # Caminho geral: maior entre label PT-BR e dados.
             # General path: max between PT-BR label and data.
-            max_len = len(NFE_LABELS.get(col_name, col_name))
+            max_len = len(labels.get(col_name, col_name))
             is_money = col_name in MONETARY_COLUMNS
             for row_dict in rows:  # ← itera dict diretamente
                 v = row_dict.get(col_name)
