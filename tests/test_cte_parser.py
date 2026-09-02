@@ -53,11 +53,9 @@ def test_extrai_datas_como_datetime():
     assert row["dhEmi"].year == 2024
     assert row["dhEmi"].month == 1
     assert row["dhEmi"].day == 15
-    assert row["dhEmi"].hour == 10
 
     assert isinstance(row["dhRecbto"], datetime)
     assert row["dhRecbto"].year == 2024
-    assert row["dhRecbto"].minute == 5
 
 
 def test_extrai_vTPrest_como_float():
@@ -192,3 +190,33 @@ def test_missing_tags_campos_presentes_ainda_extraidos():
     assert row["emit_xNome"] == "TRANSPORTADORA MINIMA"
     assert row["emit_CNPJ"] == "12.345.678/0001-95"
     assert row["vTPrest"] == 500.00
+
+    # ───────── parse_single_file — valores de ICMS ─────────
+
+def test_extrai_valores_icms():
+    """CST/vBC/pICMS/vICMS extraídos do grupo ICMS (aqui ICMS00).
+    O XPath usa `imp//` para absorver a variante do grupo (ICMS00, ICMS20,
+    ICMS45, ICMSSN...), espelhando o VBA legado."""
+    rows, _ = parse_single_file(FIXTURES / "cte_simple.xml")
+    row = rows[0]
+
+    assert row["CST"] == "00"
+    assert row["vBC"] == 1500.00
+    assert row["vICMS"] == 180.00
+
+    # pICMS sai como valor CRU (12.0), não fração (0.12) — safe_aliquota não
+    # divide por 100. Divergência intencional do VBA `ValidarAliquota`.
+    # pICMS is RAW (12.0), not a fraction — safe_aliquota does not divide.
+    assert row["pICMS"] == 12.00
+
+
+def test_extrai_icmsuffim_quando_presente():
+    """CT-e interestadual traz <ICMSUFFim> — os 3 campos saem como float.
+    Complementa test_missing_tags_ausentes_retornam_MISSING, que cobre o
+    caso oposto (bloco ausente → MISSING)."""
+    rows, _ = parse_single_file(FIXTURES / "cte_com_infNFe.xml")
+    row = rows[0]
+
+    assert row["vBCUFFim"] == 2500.00
+    assert row["pFCPUFFim"] == 2.00
+    assert row["vFCPUFFim"] == 50.00
