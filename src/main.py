@@ -24,7 +24,9 @@ import time
 from pathlib import Path
 
 from src.config.nfe import NFE_COLUMNS
+from src.config.cte import CTE_COLUMNS
 from src.parsers.nfe_parser import parse_folder as parse_nfe_folder
+from src.parsers.cte_parser import parse_folder as parse_cte_folder
 from src.writer import write_xlsx
 
 # ─────────────────────────────────────────────────────────────────────
@@ -78,8 +80,8 @@ def _setup_logging() -> str:
 # ─────────────────────────────────────────────────────────────────────
 PARSERS = {
     "nfe": (parse_nfe_folder, NFE_COLUMNS),
+    "cte": (parse_cte_folder, CTE_COLUMNS),
     # Futuros / Future:
-    # "cte": (parse_cte_folder, CTE_COLUMNS),
     # "cte_comp": (parse_cte_comp_folder, CTE_COMP_COLUMNS),
     # "di": (parse_di_folder, DI_COLUMNS),
     # "reinf_pf": (parse_reinf_pf_folder, REINF_PF_COLUMNS),
@@ -144,7 +146,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--doc-type",
         required=True,
         choices=sorted(PARSERS.keys()),
-        help="Tipo de documento a processar (MVP: nfe)",
+        help="Tipo de documento a processar (nfe, cte)",
     )
     parser.add_argument(
         "--input-folder",
