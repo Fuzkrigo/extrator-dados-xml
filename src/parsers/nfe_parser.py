@@ -13,9 +13,6 @@ once and merged into every row (optimization vs. VBA's nested loop).
 
 from __future__ import annotations
 
-import logging
-import multiprocessing
-from multiprocessing.pool import Pool
 from pathlib import Path
 
 from lxml import etree
@@ -35,6 +32,7 @@ from src.config.nfe import (
     TP_INTERMEDIO_LOOKUP,
     TP_VIA_TRANSP_LOOKUP,
 )
+from src.utils.batch import parse_folder_with
 from src.utils.xml_utils import (
     NFE_NS_BYTES,
     cst_icms,
@@ -49,12 +47,6 @@ from src.utils.xml_utils import (
     safe_float_or_missing,
     safe_text,
 )
-
-log = logging.getLogger(__name__)
-
-# Threshold abaixo do qual processamos sequencialmente (overhead de spawn não compensa).
-# Threshold below which we run sequentially (process spawn overhead not worth it).
-PARALLEL_THRESHOLD = 50
 
 
 # ─────────────────────────────────────────────────────────────────────
@@ -353,63 +345,9 @@ def parse_single_file(filepath: Path) -> tuple[list[dict], str | None]:
         rows.append(row)
 
     return rows, None
+    
 
-
-def parse_folder(
-    folder: Path,
-    workers: int = 0,
-) -> tuple[list[dict], dict]:
-    """Faz parsing de todos os XMLs de NFe em uma pasta (recursivo).
-    Parses all NFe XMLs in a folder (recursive).
-
-    Args:
-        folder: pasta raiz a varrer (subpastas incluídas via rglob)
-        workers: 0 = auto (cpu_count - 1), 1 = sequencial, >1 = paralelo
-
-    Returns:
-        (rows, stats):
-            rows: lista de todos os dicts agregados
-            stats: {
-                'files_total': total de XMLs encontrados,
-                'files_processed': processados com sucesso,
-                'files_failed': falharam (pulados),
-                'error_files': lista de "nome.xml: motivo" (limitado a 50)
-            }
-    """
-    folder = Path(folder)
-    xml_files = sorted(folder.rglob("*.xml"))
-
-    stats = {
-        "files_total": len(xml_files),
-        "files_processed": 0,
-        "files_failed": 0,
-        "error_files": [],
-    }
-
-    if not xml_files:
-        return [], stats
-
-    # Decidir modo de execução / Decide execution mode
-    if workers == 0:
-        workers = max(1, multiprocessing.cpu_count() - 1)
-
-    sequential = workers == 1 or len(xml_files) < PARALLEL_THRESHOLD
-
-    if sequential:
-        results = [parse_single_file(f) for f in xml_files]
-    else:
-        with Pool(processes=workers) as pool:
-            results = pool.map(parse_single_file, xml_files)
-
-    all_rows: list[dict] = []
-    for filepath, (rows, error) in zip(xml_files, results):
-        if error is not None:
-            stats["files_failed"] += 1
-            if len(stats["error_files"]) < 50:
-                stats["error_files"].append(f"{filepath.name}: {error}")
-            log.warning("%s: %s", filepath.name, error)
-        else:
-            stats["files_processed"] += 1
-            all_rows.extend(rows)
-
-    return all_rows, stats
+def parse_folder(folder: Path, workers: int = 0) -> tuple[list[dict], dict]:
+    """Varre `folder` com o parser de NFe. Orquestração em `src.utils.batch`.
+    Scans `folder` with the NFe parser. Orchestration lives in `src.utils.batch`."""
+    return parse_folder_with(folder, parse_single_file, workers)
