@@ -1,20 +1,34 @@
 # Documento 5 — Instruções de Integração VBA
 
-> Como importar o `ModProcessar.bas` no `.xlsm` legado e ligar os 6 botões da nova interface.
+> Como importar o `ModProcessar.bas` no `.xlsm` de produção e ligar os 6 botões da nova interface.
 
-**Pré-requisito:** o `.exe` já deve estar disponível em `S:\...\0 - Executáveis\extrator-xmls.exe`. Caso contrário, atualize a constante `EXE_PATH` no topo do `ModProcessar.bas` antes de importar.
+**Onde fica o `.xlsm` de produção:** `S:\CONTROL\FISCAL_REPORTS\10_INTELIGENCIA DE DADOS\1 - Desenvolvimento\0 - Claude\3 - Ferramentas\EXTRATOR XML.xlsm`. É um arquivo novo, criado pelo responsável no MVP — **não** é o `Legado/3 - Relatório de dados XML.xlsm`, que permanece intocado como referência histórica. Nenhum dos dois é versionado (`*.xlsm` está no `.gitignore`).
+
+**Pré-requisito:** o `.exe` já deve estar disponível em `S:\...\0 - Executáveis\extrator-xmls.exe` (com acento em "Executáveis"). Caso contrário, atualize a constante `EXE_PATH` no topo do `ModProcessar.bas` antes de importar.
 
 ---
 
 ## 1. Importar `ModProcessar.bas` no `.xlsm`
 
-1. Abra `Legado/3 - Relatório de dados XML.xlsm`.
+### 1.1. Primeira importação
+
+1. Abra `S:\...\3 - Ferramentas\EXTRATOR XML.xlsm`.
 2. `Alt + F11` → abre o editor VBA.
-3. No painel **Project Explorer** (esquerda), selecione `VBAProject (3 - Relatório de dados XML.xlsm)`.
+3. No painel **Project Explorer** (esquerda), selecione `VBAProject (EXTRATOR XML.xlsm)`.
 4. Menu `File` → `Import File...`.
 5. Selecione `_backups/vba/ModProcessar.bas`.
 6. Confirme — o módulo `ModProcessar` aparece em **Modules**.
 7. Salve o `.xlsm` (`Ctrl + S`).
+
+### 1.2. Re-importação (a cada parser migrado)
+
+O VBA **não sobrescreve** um módulo existente ao importar — cria `ModProcessar1` e as macros ficam ambíguas. Remova o antigo antes:
+
+1. No **Project Explorer**, clique direito em `ModProcessar` → **Remove ModProcessar...**
+2. Em "Do you want to export before removing?" → **Não** (o fonte de referência é o `_backups/vba/ModProcessar.bas`).
+3. Siga os passos 4-7 da seção 1.1.
+
+**Atenção:** qualquer ajuste feito à mão diretamente no `.xlsm` (e não no `.bas`) se perde na re-importação. Todo ajuste deve ser feito no `.bas` primeiro e só então importado — o `.bas` é a fonte da verdade.
 
 ---
 
