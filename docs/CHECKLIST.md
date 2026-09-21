@@ -184,20 +184,20 @@ Cada módulo segue o tri-passo TDD → Implementação → Refatoração + Segur
 
 32 colunas, sem problemas de encoding. Base para o CTE Complementar (módulo 5).
 
-#### E1 — TDD
-- [ ] Fixtures sintéticas de CT-e em `tests/fixtures/`
-- [ ] `test_cte_parser.py` — parse por fixture + parse_folder
-- [ ] Testes de writer para as 32 colunas do CT-e
-- [ ] RED confirmado via `pytest`
+#### E1 — TDD (concluída 2026-08-12 — PR #56)
+- [x] Fixtures sintéticas de CT-e em `tests/fixtures/` — `cte_simple.xml`, `cte_com_infNFe.xml` (2 blocos `<infNFe>`, 5 participantes, `ICMSUFFim`), `cte_missing_tags.xml`
+- [x] `test_cte_parser.py` — 14 testes em 6 blocos (contrato, extração, lookups, participantes, bifurcação, robustez); `parse_folder` sem teste próprio (lógica compartilhada com a NFe, coberta em `test_nfe_parser.py`)
+- [x] Testes de writer para as 32 colunas do CT-e — 3 testes entregues na E2 (`test_writer.py`: headers via `CTE_LABELS`, colunas monetárias, percentuais)
+- [x] RED confirmado via `pytest` — 14 failed com `NotImplementedError` no stub
 
-#### E2 — Implementação
-- [ ] `src/parsers/cte_parser.py` — `parse_single_file` + `parse_folder`
-- [ ] Namespace do CT-e (`CTE_NS_BYTES`) em `xml_utils.py`
-- [ ] Colunas (32), labels e lookups do CT-e em `src/config/cte.py`
-- [ ] Extensão do `writer.py` se surgirem novas categorias de formatação
-- [ ] Registro do parser em `PARSERS` (`main.py`)
-- [ ] Habilitar botão "Importar CTE" no VBA
-- [ ] Rebuild do `.exe`
+#### E2 — Implementação (concluída 2026-09-02 — PR #62)
+- [x] `src/parsers/cte_parser.py` — `parse_single_file` + `parse_folder`; 16 testes verdes, 91% de cobertura
+- [x] Namespace do CT-e (`CTE_NS_BYTES`) em `xml_utils.py` — já existia desde o MVP
+- [x] Colunas (32), labels e lookups do CT-e em `src/config/cte.py` — 3 lookups (`MODAL`, `TPSERV`, `TOMA`); divergências vs VBA registradas em `CLAUDE.md` § 2.8
+- [x] Extensão do `writer.py` — `LABELS_BY_DOC_TYPE` substitui `NFE_LABELS` fixo; +4 colunas monetárias, +1 percentual
+- [x] Registro do parser em `PARSERS` (`main.py`) — `--doc-type cte` habilitado
+- [x] Habilitar botão "Importar CTE" no VBA — fonte `_backups/vba/ModProcessar.bas` atualizado em 2026-09-03 (`Btn_ImportarCTE` → `ProcessarDocumento dtCTE`; `EXE_PATH` corrigido para `Executáveis` com acento). `.xlsm` de produção (`S:\...\3 - Ferramentas\EXTRATOR XML.xlsm`) modificado no mesmo dia — teste funcional do botão a confirmar pelo responsável
+- [x] Rebuild do `.exe` — `--windowed`, 19 MB, deploy em `S:\...\0 - Executáveis\` em 2026-09-03 com backup do binário anterior; smoke test CT-e (4 linhas) e regressão NFe (5 linhas) pelo binário da rede
 
 #### E3 — Refatoração + Segurança + Validação
 - [ ] Refino DRY/KISS pós-feature
@@ -316,17 +316,18 @@ Depende do CTE (módulo 1); cross-reference (chave do CT-e original) via lookup 
 
 ---
 
-## Progresso (atualizado 2026-07-27)
+## Progresso (atualizado 2026-09-21)
 
 | Marcador            | Total |
 | ------------------- | ----- |
-| Concluídos `[x]`    | 90    |
-| Pendentes `[ ]`     | 92    |
+| Concluídos `[x]`    | 101   |
+| Pendentes `[ ]`     | 81    |
 | Não aplicáveis `[~]`| 12    |
 | Em dúvida `[?]`     | 1     |
 
-**MVP (Blocos 1-3):** 100% dos itens aplicáveis concluídos (90 de 103; os 13 restantes são `[~]` não aplicáveis ou `[?]` em dúvida). **Ciclo pós-MVP (Bloco 4):** 80 itens abertos (E1-E16), nenhum iniciado.
+**MVP (Blocos 1-3):** 100% dos itens aplicáveis concluídos (90 de 103; os 13 restantes são `[~]` não aplicáveis ou `[?]` em dúvida). **Ciclo pós-MVP (Bloco 4):** 11 de 80 itens concluídos (E1 e E2 do CTE); 69 abertos (E3-E16).
 
 **Status macro:**
 - Fases 1-9 (MVP): ✅ totalmente concluídas — deploy do `.exe` em `S:\...\0 - Executáveis\` e QA visual da v2 da apresentação confirmados em 2026-07-27
-- Bloco 4 (pós-MVP): ⬜ não iniciado — próximo passo é o módulo CTE (E1 — TDD)
+- Bloco 4 (pós-MVP): 🟡 em andamento — módulo CTE com E1 e E2 fechadas (PRs #56 e #62); próximo passo é a E3 (refatoração DRY do `parse_folder` duplicado, revisão com `security-reviewer`, validação com amostra real)
+- Achados da auditoria do fluxo NFE (2026-08-18) abertos como issues #57–#61, sem milestone; a #58 (divergências VBA não registradas) deve ser resolvida junto com a validação real da E3
